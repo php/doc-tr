@@ -1,31 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: f8682cd86a71640bf8771186d1d40881c7a0295e Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 344d0fe803ca92bb95bef3a730cfe99b690d279c Maintainer: nilgun Status: ready -->
 <sect1 xml:id="install.unix.debian" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>Debian GNU/Linux Kurulum Bilgileri</title>
+ <title>Debian GNU/Linux ve ilgili dağıtımlarda paketlerden kurulum</title>
  <para>
-  Bu bölüm Unix sistemlerde PHP'nin <link xlink:href="&url.debian;">Debian
-  GNU/Linux</link> kurulumu hakkında bilgiler ve ipuçları içerir.
+  PHP kaynak kodundan derlenerek kurulabildiği gibi,
+  <link xlink:href="&url.debian;">Debian GNU/Linux</link> paketleri
+  aracılığıyla da edinilebilir. Bu durum, Ubuntu, Kali Linux ve Linux Mint
+  gibi Debian tabanlı diğer dağıtımlar için de geçerlidir.
  </para>
- <warning>
-  <para>
-   Üçüncü partilerdeki resmi olmayan derlemeler burada desteklenmemektedir.
-   <link xlink:href="&url.php.downloads;">İndirme alanımızdaki</link> en son
-   paketi alıp aynı hatanın devam ettiğini görmedikçe Debian ekibine herhangi
-   bir yazılım hatası raporlanmamalıdır.
-  </para>
- </warning>
+ &warn.install.third-party-support;
  <para>
-  PHP'nin Unix üzerinde derlenmesi ile ilgili talimatlar Debian için de geçerli
-  olsa da bu kılavuz sayfasında ayrıca, hem <literal>apt</literal> hem de
-  <literal>aptitude</literal> komutlarının kullanımı gibi diğer seçeneklere
-  özgü bilgilere de yer verilmiştir. Bu kılavuz sayfasında bu iki komut kimi
-  zaman diğerinin yerine kullanılmıştır.
+  Paketler, <command>apt</command> veya <command>aptitude</command> komutları
+  kullanılarak kurulabilir. Bu kılavuz sayfasında, söz konusu iki komut
+  birbirinin yerine kullanılmaktadır.
  </para>
 
  <sect2 xml:id="install.unix.debian.apt">
   <title>APT kullanımı</title>
    <simpara>
-    Öncelikle dikkat edeceğiniz şey, Apache2 ile tümleştirmek için
+    Öncelikle dikkat edeceğiniz şey, Apache httpd 2 ile tümleştirmek için
     <literal>libapache-mod-php</literal> ve PEAR ile tümleştirmek için
     <literal>php-pear</literal> gibi PHP ile ilgili diğer paketlerinde gerekli
     olabileceğidir.
@@ -36,7 +29,7 @@
     update</command> komutu çalıştırılarık yapılır.
    </simpara>
    <example xml:id="install.unix.debian.apt.example">
-    <title>- Apache2 ile kurulum örneği</title>
+    <title>- Apache httpd 2 ile kurulum örneği</title>
     <programlisting role="shell">
 <![CDATA[
 # apt install php5-common libapache2-mod-php5 php5-cli
@@ -44,7 +37,7 @@
     </programlisting>
    </example>
    <simpara>
-    APT, Apache2 için hazırlanmış PHP modülünü ve bu modülü etkinleştirmek
+    APT, Apache httpd 2 için hazırlanmış PHP modülünü ve bu modülü etkinleştirmek
     için bağımlı olduğu diğer paketleri otomatik olarak kuracaktır. Yapılan
     değişikliğin geçerli olması için Apache2 yeniden başlatılmalıdır. Örnek:
    </simpara>
@@ -53,12 +46,11 @@
     Apache ve PHP'yi kurabilirsiniz:
    </simpara>
    <example xml:id="install.unix.debian.apt.example2">
-    <title>- PHP kurulduktan sonra Apache2'nin dirdirilip yeniden başlatılması
+    <title>- PHP kurulduktan sonra Apache httpd'nin yeniden başlatılması
     </title>
     <programlisting role="shell">
 <![CDATA[
-# /etc/init.d/apache2 stop
-# /etc/init.d/apache2 start
+# systemctl restart apache2
 ]]>
     </programlisting>
    </example>
@@ -68,7 +60,7 @@
   <title>Yapılandırma üzerinde daha iyi denetim</title>
    <simpara>
     Bir önceki bölümde PHP sadece çekirdek modüllerle kurulmuştu. Çok geçmeden
-    <link linkend="book.mysql">MySQL</link>,
+    <link xlink:href="&url.extensions.book.mysql;">MySQL</link>,
     <link linkend="book.curl">cURL</link>,
     <link linkend="book.image">GD</link> ve benzeri modülleri etkinleştirme
     ihtiyacı duyabilirsiniz. Bunları da <literal>apt</literal> komutuyla
@@ -85,13 +77,12 @@
     </programlisting>
    </example>
    <simpara>
-    Bu örnek komutların çıktısından da görebileceğiniz gibi, php-cgi, php-cli
-    ve php-dev gibi özel paketlerde dahil olmak üzere kurabileceğiniz çok
-    sayıda PHP  modülü vardır. Listeyi dikkatlice inceleyip ihtiyacınız
-    olanları seçtikten sonra <literal>apt</literal> veya
-    <literal>aptitude</literal> ile bunları kurabilirsiniz. Debian bunlar
-    içinde bağımlılık denetimleri yapacağından, örneğin MySQL ve cURL kurmak
-    istediğinizde bunların bağımlı olduğu paketleri de kurmayı teklif edecektir:
+    Paket listesi; <literal>php-cgi</literal>, <literal>php-cli</literal> ve
+    <literal>php-dev</literal> gibi temel PHP bileşenlerinin yanı sıra çok
+    sayıda PHP eklentisini de içeren geniş bir paket yelpazesini
+    kapsayacaktır. Eklentiler kurulduğunda, söz konusu paketlerin
+    bağımlılıklarını karşılamak için gerekli olan ek paketler de otomatik
+    olarak yüklenecektir.
    </simpara>
    <example xml:id="install.unix.debian.config.example2">
     <title>- MySQL ve cURL PHP modüllerinin kurulumu</title>
@@ -103,12 +94,13 @@
    </example>
    <simpara>
     APT otomatik olarak farklı  &php.ini;
-    (<filename>/etc/php/7.4/apache2/php.ini</filename>,
-    <filename>/etc/php/7.4/conf.d/pdo.ini</filename> ve benzeri) dosyalarına
-    uygun satırları ve eklentinin türüne bağlı olarak
+    (<filename>/etc/php/8.x/apache2/php.ini</filename>,
+    <filename>/etc/php/8.x/cli/php.ini</filename>,
+    <filename>/etc/php/8.x/mods-available/*.ini</filename> ve benzeri)
+    dosyalarına uygun satırları ve eklentinin türüne bağlı olarak
     <literal>extension=foo.so</literal> benzeri girdileri ekleyecektir. Bu
-    değişikliklerin de etkili olabilmesi için Apache2'nin yeniden başlatılması
-    gerekir.
+    değişikliklerin de etkili olabilmesi için Apache httpd 2'nin yeniden
+    başlatılması gerekir.
    </simpara>
  </sect2>
  <sect2 xml:id="install.unix.debian.faq">
@@ -127,13 +119,6 @@
      Eğer bir eklenti tanımlı gibi gözüktüğü halde işlevlerini
      kullanamıyorsanız ilgili ini dosyasının yüklendiğinden ve Apache2'nin
      yeniden başlatıldığından emin olmalısınız.
-    </simpara>
-   </listitem>
-   <listitem>
-    <simpara>
-     Debian üzerinde paket kurmak için kullanılabilecek iki temel komut vardır:
-     <literal>apt</literal> ve <literal>aptitude</literal>. Bu iki
-     komut arasındaki farklar için dağıtımınızla gelen belgelere bakınız.
     </simpara>
    </listitem>
   </itemizedlist>
