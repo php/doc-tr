@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
-<!-- EN-Revision: ce612fcdfb5bebeaa7ebe7a0907a990d55e339d2 Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 0133a72735be1e31b09a8276a819eaaed50f59d8 Maintainer: nilgun Status: ready -->
  <reference xml:id="ref.pdo-pgsql" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
   <?phpdoc extension-membership="bundledexternal" ?>
-  <title>PostgreSQL (PDO_PGSQL) İşlevleri</title>
-  <titleabbrev>PostgreSQL (PDO)</titleabbrev>
+  <title>PostgreSQL PDO Sürücüsü (PDO_PGSQL)</title>
+  <titleabbrev>PostgreSQL PDO Sürücüsü</titleabbrev>
   <partintro>
 
-   <section xml:id="pdo-pgsql.intro">
+   <section xml:id="ref.pdo-pgsql.intro">
    &reftitle.intro;
     <para>
      PDO_PGSQL, <link linkend="intro.pdo">PHP Veri Nesneleri Arayüzünün
@@ -15,23 +15,36 @@
     </para>
    </section>
 
-   <section xml:id="pdo-pgsql.resources">
+    <section xml:id="ref.pdo-pgsql.resources">
     &reftitle.resources;
-    <para>
-     Bu eklentinin <function>PDO::pgsqlLOBOpen</function> tarafından
+    <simpara>
+     Bu eklentinin <methodname>Pdo\Pgsql::lobOpen</methodname> tarafından
      döndürülen bir akım özkaynağı vardır.
-    </para>
+    </simpara>
    </section>
 
    &reference.pdo-pgsql.configure;
    &reference.pdo-pgsql.constants;
 
-   <section xml:id="pdo-pgsql.general-notes">
+   <section xml:id="ref.pdo-pgsql.general-notes">
     <title>Genel bilgiler</title>
     <note>
-     <para>
-      <literal>bytea</literal> alanları akım olarak döndürülür.
-     </para>
+     <simpara>
+      <literal>bytea</literal> sütunları, akım özkaynakları olarak döndürülür.
+      Bu değerlerin nasıl okunacağı ve verilerin
+      <constant>PDO::PARAM_LOB</constant> kullanılarak nasıl bağlanacağı
+      hakkında bilgi için
+      <link linkend="pdo.lobs">Büyük Nesneler (LOB'lar)</link> bölümüne bakın.
+     </simpara>
+    </note>
+    <note>
+     <simpara>
+      PHP 8.6.0 sürümü itibariyle, kalıcı bir bağlantı kullanan son
+      <classname>PDO</classname> nesnesi yok edildiğinde;
+      <literal>SET</literal> komutuyla değiştirilen ayarlar, geçici tablolar
+      ve diğer oturum durumu verileri sıfırlanır. <literal>PREPARE</literal>
+      ile oluşturulan hazırlanmış ifadeler ise korunur.
+     </simpara>
     </note>
    </section>
 
@@ -105,13 +118,31 @@
        <term><literal>sslmode</literal></term>
        <listitem>
         <para>
-         SSL kipi. Desteklenen değerler ve anlamları
+         SSL kipi. Desteklenen değerler: <literal>disable</literal>,
+         <literal>allow</literal>, <literal>prefer</literal>,
+         <literal>require</literal>, <literal>verify-ca</literal> ve
+         <literal>verify-full</literal>. Anlamları
          <link xlink:href="&url.pgsql.manual;">PostgreSQL Belgeleri</link>nde
          bulunabilir.
         </para>
+        <simpara>
+         Birçok barındırılan PostgreSQL hizmeti şifreli bağlantı
+         gerektirir; bu nedenle, bunlara bağlanabilmek için
+         <literal>require</literal> veya daha katı bir ayar gereklidir.
+        </simpara>
        </listitem>
       </varlistentry>
      </variablelist>
+     <note>
+      <simpara>
+       PHP 8.4.0 sürümü itibariyle, DSN içinde belirtilen kimlik bilgileri
+       (<literal>user</literal> ve <literal>password</literal>),
+       <classname>PDO</classname> oluşturucusuna (constructor) iletilen
+       karşılık gelen bağımsız değişkenlere göre öncelik kazanır. Daha önceki
+       sürümlerde ise PDO oluşturucusuna iletilen bağımsız değişkenler
+       öncelikliydi.
+      </simpara>
+     </note>
      <note>
       <simpara>
        DSN dizgesindeki tüm noktalı virgüllerin yerine boşluk karakteri konur,
@@ -152,7 +183,7 @@ pgsql:host=/tmp;port=5432;dbname=testdb;user=bruce;password=mypass
    </refsect1>
   </refentry>
 
-  &reference.pdo-pgsql.entities.PDO;
+  &reference.pdo-pgsql.entities.pdo-overloaded;
 
  </reference>
 
