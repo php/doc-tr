@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: f80105b4fc1196bd8d5fecb98d686b580b1ff65d Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 344d0fe803ca92bb95bef3a730cfe99b690d279c Maintainer: nilgun Status: ready -->
 <appendix xml:id="filters" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  <title>Kullanılabilir Süzgeçlerin Listesi</title>
  <para>
@@ -114,9 +114,7 @@ fwrite($fp, "Bu küçük bir denemedir.\n");
     bir etiket listesi içeren bir dizi ya da etiket isimlerinden oluşan bir
     dizi.
    </simpara>
-   <para>
-    &warn.deprecated.feature-7-3-0;
-   </para>
+   &warn.deprecated.feature-7-3-0;
    <example>
     <title>- <code>string.strip_tags</code> örneği</title>
     <programlisting role="php">
@@ -201,7 +199,7 @@ fclose($fp);
    </example>
   </section>
 
-  <section xml:id="filters.covert.quoted-printable">
+  <section xml:id="filters.convert.quoted-printable">
    <title>convert.quoted-printable-encode ve convert.quoted-printable-decode</title>
    <simpara>
     Bu süzgeçlerden kod
@@ -312,6 +310,127 @@ fclose($fp);
     sağlar. Öntanımlı  <parameter>window</parameter> genişliği şimdilik
     <literal>15</literal>'tir.
 
+    <literal>zlib.deflate</literal> süzgeci, <parameter>window</parameter>
+    bağımsız değişkeninin değerine bağlı olarak <literal>DEFLATE</literal>,
+    <literal>ZLIB</literal> ve <literal>GZIP</literal> sıkıştırma yöntemlerini
+    uygular.
+
+    <parameter>window</parameter> bağımsız değişkeninin alt 4 biti, kullanılan
+    dahili “geçmiş tamponunun” (history buffer) boyutunu belirler; bu değer,
+    söz konusu tamponun boyutunun 8 ile 15 arasında değişen 2 tabanındaki
+    logaritmasına karşılık gelir. <parameter>window</parameter> bağımsız
+    değişkeninin diğer bitlerinin anlamı ise aşağıda açıklandığı şekilde
+    ayarlanabilir.
+   </simpara>
+
+    <itemizedlist>
+     <listitem>
+      <simpara>
+       <literal>DEFLATE</literal> (<link xlink:href="&url.rfc;1951">RFC 1951</link>),
+       başlık bilgisi veya sağlama toplamı içermeyen, ham bir sıkıştırma
+       algoritmasıdır. <parameter>window</parameter> bağımsız değişkeni -9
+       ile -15 aralığında ayarlandığında devreye girer. Bu sıkıştırma
+       algoritması, <literal>zlib.deflate</literal> süzgeci tarafından
+       oluşturulan tüm biçimlerin temelini oluşturur. Karşılık gelen işlevler,
+       doğrudan dizgeler üzerinde işlem yapan <function>gzdeflate</function>
+       ve <function>gzinflate</function> işlevleridir.
+      </simpara>
+     </listitem>
+
+     <listitem>
+      <simpara>
+       <literal>ZLIB</literal> (<link xlink:href="&url.rfc;1950">RFC 1950</link>),
+       <literal>DEFLATE</literal> algoritmasını uygular ve sıkıştırılmamış
+       verinin Adler32 sağlama toplamını içeren, big-endian bayt sıralamasına
+       sahip 2 baytlık bir başlık ile 4 baytlık bir son ek ekler:
+       <literal><![CDATA[ZLIB = ZLIBHEADER(2B)  DEFLATE  ADLER32(4B)]]></literal>
+       Big-endian düzeninde 16 bitlik işaretsiz bir sayı olarak okunan 2
+       baytlık başlık, 31'in katlarında olmalıdır. Bu biçim,
+       <parameter>window</parameter> bağımsız değişkeni 8 ile 15 arasında bir
+       değere ayarlandığında oluşturulur. Karşılık gelen işlevler,
+       doğrudan dizgeler üzerinde işlem yapan <function>gzcompress</function>
+       ve <function>gzuncompress</function> işlevleridir.
+      </simpara>
+     </listitem>
+
+     <listitem>
+      <simpara>
+       <literal>GZIP</literal> (<link xlink:href="&url.rfc;1952">RFC 1952</link>),
+       <literal>DEFLATE</literal> algoritmasını uygular; buna ek olarak,
+       sıkıştırılmamış verilerin <literal>CRC32</literal> sağlama toplamını ve
+       uzunluğunu içeren bir başlık ve bir son ek ekler; her ikisi de
+       "little-endian" bayt sıralamasıyla düzenlenmiştir:
+       <literal><![CDATA[GZIP = GZIPHEADER(10B)  DEFLATE  CRC32(4B)  LENGTH(4B)]]></literal>
+
+       Bu, <literal>.gz</literal> dosyalarının biçimidir;
+       <literal>GZIPHEADER</literal> kısmı sırasıyla <literal>GZIP</literal>
+       imzasını (<literal>\x1f\x8B</literal>), sıkıştırma yöntemini
+       (<literal>\x08</literal>), sıfır değerinde bir bayrak baytını, 4
+       baytlık sıfır değerinde bir değişiklik zamanı bilgisini, sıkıştırma
+       seviyesine bağlı bir ek bayrak baytını ve mevcut sisteme göre
+       ayarlanmış işletim sistemi bilgisini (<literal>\x00</literal> = FAT
+       dosya sistemi, <literal>\x03</literal> = Unix vb.) içerir.
+
+       Bu biçim, <parameter>window</parameter> bağımsız değişkeni 9+16=25
+       ile 15+16=31 aralığında ayarlandığında oluşturulur. Sıkıştırılmamış
+       verinin azami uzunluğunun 4 GB ile sınırlı olduğuna dikkat edin; bu
+       sınır aşıldığında, gerçek uzunluğun yalnızca 2^32 kipindeki değeri
+       <literal>LENGTH</literal> kısmında saklanır. Karşılık gelen işlevler,
+       doğrudan dizgeler üzerinde işlem yapan <function>gzencode</function>
+       ve <function>gzdecode</function> işlevleridir;
+       <function>gzopen</function> işlevi, <literal>.gz</literal>
+       dosyalarının okunmasına ve yazılmasına olanak tanır.
+      </simpara>
+     </listitem>
+    </itemizedlist>
+   <simpara>
+    <literal>zlib.inflate</literal> süzgecinde yalnızca
+    <parameter>window</parameter> bağımsız değişkenine izin verilir; diğer tüm bağımsız değişkenler (<parameter>memory</parameter>, <parameter>level</parameter>) göz ardı edilir.
+    $W, geçmiş tamponu boyutunun 2 tabanındaki logaritması olsun; bu durumda
+    sıkıştırma açıcı (decompressor) tarafından 2^$W baytlık bir alan ayrılır.
+    ZLIB biçimi için bu değer, başlık bilgisinde kayıtlı olan değerden büyük
+    veya ona eşit olmalıdır; bu durum sıkıştırmanın açılması sırasında
+    denetlenir. Diğer biçimler için ise bu değerin, veride fiilen mevcut olan
+    eşleşme mesafelerini kapsayacak kadar büyük olması yeterlidir. Geçerli
+    aralık 9 ≤ $W ≤ 15'tir. Değer bilinmiyorsa, $W=15 daha güvenli bir seçimdir.
+   </simpara>
+    <itemizedlist>
+     <listitem>
+      <simpara>
+       <literal>DEFLATE</literal> (<link xlink:href="&url.rfc;1951">RFC 1951</link>):
+       window=-$W değeri kullanılır; burada $W, sıkıştırma için kullanılan
+       değerden küçük olmayan bir değerdir. Eğer bu değer bilinmiyorsa,
+       window=-15 olarak ayarlanır.
+      </simpara>
+     </listitem>
+
+     <listitem>
+      <simpara>
+       <literal>ZLIB</literal> (<link xlink:href="&url.rfc;1950">RFC 1950</link>):
+        window=$W değeri kullanılır. $W değerine aynı ZLIB başlığından
+        ulaşılabilir; aksi takdirde window=15 olarak ayarlanır.
+      </simpara>
+     </listitem>
+
+     <listitem>
+      <simpara>
+       <literal>GZIP</literal> (<link xlink:href="&url.rfc;1952">RFC 1952</link>):
+       window=$W+16 değerini kullanılır. GZIP başlığı pencere boyutu
+       bilgisini içermez; bu nedenle, sıkıştırma sırasında kullanılan değer
+       bilinmiyorsa `window=31` olarak ayarlanır.
+      </simpara>
+     </listitem>
+
+     <listitem>
+      <simpara>
+       <literal>ZLIB or GZIP</literal>:
+       Otomatik başlık algılama için window=$W+32 kullanılır; böylece her iki
+       biçim de tanınabilir ve sıkıştırması açılabilir; window=15+32=47 daha
+       güvenli bir seçimdir.
+      </simpara>
+     </listitem>
+    </itemizedlist>
+   <simpara>
     <parameter>memory</parameter> bağımsız değişkeninin değeri ne kadar bellek
     ayrılacağını belirleyen bir katsayıdır. Geçerli değerler 1'den (en az
     bellek ayırma) 9'a (en çok bellek ayırma) kadardır. Bu bellek ayırma
@@ -478,9 +597,10 @@ Sıkıştırılmış dosya 1488 bayt uzunluktadır.
    <simpara>
     <literal>mcrypt.*</literal> ve <literal>mdecrypt.*</literal> süzgeçleri
     libmcrypt kullanarak bakışımlı şifreleme ve şifre çözme yaparlar. Her iki
-    süzgeç ailesi de <literal>mcrypt.şifreismi</literal> biçeminde <link
-    linkend="ref.mcrypt">mcrypt eklentisinde</link> kullanılan algoritmaları
-    desteklerler; buradaki <parameter>şifreismi</parameter>
+    süzgeç ailesi de <literal>mcrypt.şifreismi</literal> biçeminde
+    <link xlink:href="&url.extensions.ref.mcrypt;">mcrypt eklentisinde</link>
+    kullanılan algoritmaları desteklerler; buradaki
+    <parameter>şifreismi</parameter>
     <function>mcrypt_module_open</function> işlevine aktarıldığı şekliyle
     şifrenin ismidir. Ayrıca, aşağıdaki beş süzgeç bağımsız değişkeni de
     kullanılabilmektedir:
@@ -552,7 +672,7 @@ fclose($fp);
 //decrypt...
 $fp = fopen('encrypted-file.enc', 'rb');
 $iv = fread($fp, $iv_size = mcrypt_get_iv_size(MCRYPT_BLOWFISH, MCRYPT_MODE_CBC));
-$opts = array('mode'=>'cbc','iv'=>$iv, 'key'=>$key)
+$opts = array('mode'=>'cbc','iv'=>$iv, 'key'=>$key);
 stream_filter_append($fp, 'mdecrypt.blowfish', STREAM_FILTER_READ, $opts);
 $data = rtrim(stream_get_contents($fp));//null dizesi temizleniyor
 fclose($fp);
