@@ -1,122 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: d5d10b38b4395e77827b04d5290bb137bd3872b4 Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 42b47025176b4d1d6ac6b6ba8d46b317b8206baa Maintainer: nilgun Status: ready -->
 <chapter xml:id="configuration" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude">
  <title>Çalışma Anı Yapılandırması</title>
  <sect1 xml:id="configuration.file">
   <title>Yapılandırma Dosyası</title>
 
   <simpara>
-   Yapılandırma dosyası (&php.ini;) PHP başlatıldığında okunur. PHP'nin
-   sunucu modülü sürümlerinde bu işlem bir kereliğine HTTP sunucusu
-   başlatıldığında gerçekleşir. <acronym>CGI</acronym> ve
-   <acronym>CLI</acronym> sürümlerinde ise PHP'nin her çağrılışında işlem
-   tekrarlanır.
+   Birincil yapılandırma dosyası (&php.ini;), PHP başlatıldığında okunur.
+   PHP'nin sunucu modülü sürümleri için bu işlem, yalnızca httpd sunucusu
+   başlatıldığında bir kez gerçekleşir. <acronym>CGI</acronym> ve
+   <acronym>CLI</acronym> sürümlerinde ise bu işlem, her çağrıda tekrarlanır.
   </simpara>
   <para>
-   &php.ini; sırasıyla şuralarda aranır:
-   <itemizedlist>
+   PHP, birincil yapılandırma dosyasının yerini şu şekilde tespit eder:
+   <orderedlist>
     <listitem>
      <para>
-      SAPI modülüne özgü konum (Apache 2'de <literal>PHPIniDir</literal>
-      yönergesi, CGI ve CLI için <literal>-c</literal> komut satırı seçeneği)
+      Eğer etkin SAPI, &php.ini; yolu için özel bir geçersiz kılma
+      sağlıyorsa, bu kullanılır (örneğin, Apache 2'deki
+      <literal>PHPIniDir</literal> yönergesi veya <acronym>CGI</acronym> ve
+      <acronym>CLI</acronym> için <literal>-c</literal> komut satırı
+      seçeneği).
      </para>
     </listitem>
     <listitem>
-     <para>
-      <varname>PHPRC</varname> ortam değişkeni.
-     </para>
+     <simpara>
+      Aksi takdirde PHP, aşağıdaki konumlardan bir arama yolu oluşturur:
+     </simpara>
+     <itemizedlist>
+      <listitem>
+       <simpara>
+        <varname>PHPRC</varname> ortam değişkeni.
+       </simpara>
+      </listitem>
+      <listitem>
+       <simpara>
+        Windows'ta yol, kayıt defterinde yapılandırılır.
+        (<literal>IniFilePath</literal>).
+       </simpara>
+      </listitem>
+      <listitem>
+       <simpara>
+        Geçerli çalışma dizini; <acronym>CLI</acronym> gibi bunu devre dışı
+        bırakan SAPI'ler haricinde.
+       </simpara>
+       <note>
+        <simpara>
+         Apache httpd sunucusu, başlatıldığında dizini kök dizin olarak
+         değiştirir; bu da PHP'nin, kök dosya sisteminde bulunması durumunda
+         &php.ini; dosyasını oradan okumaya çalışmasına neden olur.
+        </simpara>
+       </note>
+      </listitem>
+      <listitem>
+       <simpara>
+        PHP yürütülebilir dosyasının veya SAPI modülünün bulunduğu dizin.
+       </simpara>
+      </listitem>
+      <listitem>
+       <simpara>
+        <literal>--with-config-file-path</literal> derleme zamanı
+        seçeneğiyle belirtilen dizin ya da Windows üzerinde Windows dizini
+        (<filename class="directory">C:\windows</filename> veya
+        <filename class="directory">C:\winnt</filename>).
+       </simpara>
+      </listitem>
+     </itemizedlist>
     </listitem>
     <listitem>
      <para>
-      <literal>php.ini</literal> dosyasının konumu
-      PHP'nin farklı sürümleri için ayarlanabilmektedir. Kayıt defteri
-      anahtarlarının kökü, kurulu işletim sistemi ve PHP'nin 32 veya 64 bit
-      oluşuna bağlıdır. 32 bit işletim sisteminde 32 bit PHP veya 64 bit
-      işletim sisteminde 64 bit PHP için [(HKEY_LOCAL_MACHINE\SOFTWARE\PHP],
-      64 bit işletim sisteminde 32 bit PHP sürümü için bunu yerine
-      [HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP]] kullanın. Aynı bitlik
-      kurulum için kayıt defteri anahtarları aşağıdaki sırayla incelenir:
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x.y.z]</literal>,
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x.y]</literal> ve
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x]</literal>.
-      Burada x, y ve z harfleri PHP'nin ana, alt ve yama sürümlerini
-      belirtir. 64 bit işletim sisteminde PHP'nin 32 bit sürümleri için kayıt
-      defteri anahtarları aşağıdaki sırayla incelenir:
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6421Node\PHP\x.y.z]</literal>,
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6421Node\PHP\x.y]</literal> ve
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6421Node\PHP\x]</literal>.
-      Burada x, y ve z harfleri PHP'nin ana, alt ve yama sürümlerini
-      belirtir.  Bu anahtarlarda bir <literal>IniFilePath</literal> değeri
-      varsa ilk bulunan <literal>php.ini</literal> konumu kullanılır
-      (sadece Windows).
+      PHP daha sonra bu arama yolu içerisinde
+      <filename>php-SAPI.ini</filename> dosyasını arar; eğer bu dosya
+      bulunamazsa, &php.ini; dosyasını arar. SAPI adı,
+      <function>php_sapi_name</function> işlevi kullanılarak belirlenebilir.
      </para>
     </listitem>
-    <listitem>
-     <para>
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP]</literal> or
-      <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP]</literal>
-      anahtarının <literal>\IniFilePath</literal> değeri (sadece Windows).
-     </para>
-    </listitem>
-    <listitem>
-     <para>
-       Geçerli çalışma dizini (CLI dışında)
-     </para>
-    </listitem>
-    <listitem>
-     <para>
-      HTTP sunucusunun dizini (SAPI modülleri için) veya PHP dizini
-      (Windows için)
-     </para>
-    </listitem>
-    <listitem>
-     <para>
-      Windows dizini (<filename class="directory">C:\windows</filename>
-      veya <filename class="directory">C:\winnt</filename>) (Windows için)
-      veya <literal>--with-config-file-path</literal> derleme seçeneği ile
-      belirtilen dizin.
-     </para>
-    </listitem>
-   </itemizedlist>
+   </orderedlist>
   </para>
-  <para>
-   <filename>php-SAPI.ini</filename> mevcutsa (burada SAPI, kullanılan
-   SAPI'dir, dolayısıyla <filename>php-cli.ini</filename> veya
-   <filename>php-apache.ini</filename> gibi bir dosya ismidir), &php.ini;
-   yerine bu dosya kullanılır. SAPI ismi <function>php_sapi_name</function>
-   işlevi ile saptanabilir.
-  </para>
-  <note>
+  <simpara>
+   Birincil yapılandırma dosyası adımından sonra PHP,
+   <varname>PHP_INI_SCAN_DIR</varname> ortam değişkeniyle belirtilen yoldaki
+   (veya bu değişken tanımlı değilse, derleme zamanındaki
+   <option role="configure">--with-config-file-scan-dir</option> seçeneğiyle
+   belirtilen yoldaki) <literal>.ini</literal> dosyalarını da tarayabilir.
+  </simpara>
+
+  <sect2 xml:id="configuration.file.windows">
+   <title>Windows kayıt defteri konumu</title>
+
+   <simpara>
+    Windows üzerinde PHP, birincil yapılandırma dosyasının konumunu,
+    <literal>IniFilePath</literal> değerini kullanarak kayıt defterinden
+    edinebilir.
+   </simpara>
+
+   <simpara>
+    İncelenen kayıt defteri anahtarları, PHP sürümüne ve PHP ile Windows'un
+    32 bit mi yoksa 64 bit mi olduğuna bağlı olarak değişir.
+   </simpara>
    <para>
-   Apache HTTP sunucusunun başlatıldığında kök dizine geçmesi PHP'nin
-   &php.ini; dosyasını dosya sisteminin kök dizininde aramasına sebep olur.
+    32 bit işletim sistemi üzerinde 32 bit PHP veya 64 bit işletim sistemi
+    üzerinde 64 bit PHP için, aşağıdaki kayıt defteri anahtarları sırasıyla
+    incelenir:
+    <itemizedlist>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x.y.z]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x.y]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP\x]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\PHP]</literal>
+      </simpara>
+     </listitem>
+    </itemizedlist>
    </para>
-  </note>
-  <para>
-   &php.ini; içinde kullanılabilen ortam değişkenlerinin kullanımı aşağıda gösterilmiştir.
-  </para>
-  <para>
+   <simpara>
+    Bu anahtarlarda <literal>x</literal>, <literal>y</literal> ve
+    <literal>z</literal> ifadeleri; PHP'nin ana (major), ikincil (minor) ve
+    sürüm (release) numaralarına karşılık gelir. Bu anahtarlardan herhangi
+    biri bir <literal>IniFilePath</literal> değeri içeriyorsa, karşılaşılan
+    ilk değer kullanılır.
+   </simpara>
+   <para>
+    64 bitlik işletim sistemi üzerinde 32 bitlik PHP için, aşağıdaki kayıt defteri anahtarları sırasıyla incelenir:
+    <itemizedlist>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP\x.y.z]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP\x.y]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP\x]</literal>
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       <literal>[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\PHP]</literal>
+      </simpara>
+     </listitem>
+    </itemizedlist>
+   </para>
+   <simpara>
+    Bu anahtarlardan herhangi biri bir <literal>IniFilePath</literal> değeri
+    içeriyorsa, bulunan ilk değer kullanılır.
+   </simpara>
+  </sect2>
+
+  <sect2 xml:id="configuration.file.syntax">
+   <title>Yapılandırma dosyası sözdizimi</title>
+   <simpara>
+    Ortam değişkenlerine, aşağıda gösterildiği gibi &php.ini; dosyasındaki
+    yapılandırma değerleri içinde başvurulabilir. PHP 8.3.0 sürümü
+    itibariyle, başvurulan değişkenin tanımlı olmadığı durumlarda
+    kullanılacak bir yedek değer belirtilebilir.
+   </simpara>
    <example>
     <title>- &php.ini; Ortam Değişkenleri</title>
       <programlisting role="ini">
  <![CDATA[
 ; PHP_MEMORY_LIMIT'in ortamdan alınışı
 memory_limit = ${PHP_MEMORY_LIMIT}
+; PHP_MAX_EXECUTION_TIME tanımsızsa, 30 saniyeye geri dönecektir.
+max_execution_time = ${PHP_MAX_EXECUTION_TIME:-30}
 ]]>
-     </programlisting>
-    </example>
-  </para>
-   <para>
-    &php.ini; yönergelerinin eklentilerle ilgili olanlarının belgeleri her
-    eklentinin kendi belgeleri içindedir. <link linkend="ini">Temel
-    yönergelerin listesini</link> eklerde bulabilirsiniz. Tamamı olmasa da
-    yönergelerin büyük çoğunluğu kılavuzda belgelenmiş durumdadır. Kurulu PHP
-    sürümünüzde geçerli yönergelerin tam listesi için kendi içinde iyi
-    açıklanmış &php.ini; dosyanızı okuyun. Ayrıca, Git'te bulunan <link
-    xlink:href="&url.php.git.phpini;">en son &php.ini;</link> dosyası da bu
-    konuda size yardımcı olabilir.
-   </para>
-   <para>
+    </programlisting>
+   </example>
+   <simpara>
+    Eklentiler tarafından ele alınan &php.ini; yönergeleri, ilgili
+    eklentilerin kendi sayfalarında belgelenmiştir. Temel yönergelerin
+    bir listesi ise ekler bölümünde yer almaktadır. Tüm PHP yönergeleri
+    bu kılavuzda belgelenmiş olmayabilir; kullandığınız PHP sürümündeki
+    yönergelerin tam listesi için, ayrıntılı açıklamalar içeren &php.ini;
+    dosyanızı inceleyebilirsiniz. Alternatif olarak, Git üzerindeki
+    <link xlink:href="&url.php.git.phpini;">güncel &php.ini;</link>
+    dosyasına da göz atabilirsiniz.
+   </simpara>
     <example>
      <title>- &php.ini; örneği</title>
      <programlisting role="ini">
@@ -138,12 +213,11 @@ include_path = ".;c:\php\lib"
 </programlisting>
 <!-- TODO: add more details about values and expressions -->
    </example>
-  </para>
-  <para>
-   .ini dosyalarında bulunan yönergelere isimleriyle değişken olarak
-   erişilebilir. Örnek:
-   <literal>open_basedir = ${open_basedir} ":/new/dir"</literal>.
-  </para>
+   <simpara>
+    .ini dosyaları içinden, mevcut .ini değişkenlerine başvurmak mümkündür.
+    Örnek: <literal>open_basedir = ${open_basedir}":/new/dir"</literal>.
+   </simpara>
+  </sect2>
 
   <sect2 xml:id="configuration.file.scan">
    <title>Tarama Dizinleri</title>
@@ -222,8 +296,8 @@ $ PHP_INI_SCAN_DIR=/usr/local/etc/php.d: php
    taranır.
   </simpara>
   <simpara>
-   .user.ini tarzı INI dosyalarında sadece <constant>INI_PERDIR</constant>
-   ve <constant>INI_USER</constant> kipindeki INI ayarları işleme sokulur.
+   .user.ini tarzı INI dosyalarında sadece <constant>INI_ALL</constant>,
+   <constant>INI_PERDIR</constant> ve <constant>INI_USER</constant> kipindeki INI ayarları işleme sokulur.
   </simpara>
 
   <simpara>
@@ -267,14 +341,14 @@ $ PHP_INI_SCAN_DIR=/usr/local/etc/php.d: php
    kullanımı dahil her yerde atanabilir.
   </para>
 
-   <variablelist>
+  <variablelist>
 <!--
 Replace everything inside the <variablelist> element with an <xi:include>
 once libxml2 gets XInclude 1.1 attribute copying support.
 The below <xi:include> will include the appropriate elements
 but needs all top-level xml:id's removed (see XInclude 1.1 set-xml-id).
 
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('constant.ini-mode')/*)"><xi:fallback/></xi:include>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('constant.ini-mode')/*)"/>
 -->
     <title>INI kip sabitleri</title>
     <varlistentry>
