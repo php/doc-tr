@@ -4,23 +4,14 @@
 <!ENTITY installation.enabled.disable 'Bu eklenti öntanımlı olarak etkindir.
 Derleme sırasında bu seçenekle iptal edilebilir: '>
 
-<!-- Not used in EN anymore -->
-<!ENTITY changelog.randomseed '<row xmlns="http://docbook.org/ns/docbook">
-<entry>4.2.0</entry><entry>Rasgele sayı üreteci otomatik
-tohumlanır.</entry></row>'>
-
-<!ENTITY warn.deprecated.feature-5-3-0.removed-6-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>PHP 5.3.0 itibariyle bu
-özelliğin kullanımı <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu özelliğe asla
-güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-5-3-0.removed-6-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>PHP 5.3.0 itibariyle bu
-işlevin kullanımı <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu işleve asla
-güvenilmemelidir.</simpara></warning>'>
+<!ENTITY changelog.class-constants-typed '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.4.0</entry>
+ <entry>
+  Sınıf sabitlerinin artık türü var.
+ </entry>
+</row>'>
 
 <!-- Cautions -->
-
 <!ENTITY caution.cryptographically-insecure '<caution xmlns="http://docbook.org/ns/docbook">
  <para>
   Bu işlev kriptografik olarak güvenilir değerler üretmez ve kriptografik
@@ -38,26 +29,39 @@ güvenilmemelidir.</simpara></warning>'>
  </para>
 </caution>'>
 
+<!ENTITY caution.mt19937-global-state '<caution xmlns="http://docbook.org/ns/docbook">
+ <simpara>
+    This function uses the global Mt19937 (“Mersenne Twister”) instance as the source of randomness and thus shares its state with all other functions using the global Mt19937.
+    Using any of these functions advances the sequence for <emphasis>all</emphasis> the other functions, regardless of scope.
+  </simpara>
+  <simpara>
+    Generating repeatable sequences by seeding <function>mt_srand</function> or <function>srand</function> with a known value will also yield repeatable output from this function.
+  </simpara>
+  <simpara>
+    Prefer using <classname>Random\Randomizer</classname> methods in all newly written code.
+ </simpara>
+</caution>'>
+
 <!ENTITY caution.mt19937-tiny-seed '<caution xmlns="http://docbook.org/ns/docbook">
- <para>
+ <simpara>
   Because the Mt19937 (“Mersenne Twister”) engine accepts only a single 32 bit integer as the
   seed, the number of possible random sequences is limited to just 2<superscript>32</superscript>
   (i.e. 4,294,967,296), despite Mt19937’s huge period of 2<superscript>19937</superscript>-1.
- </para>
- <para>
+ </simpara>
+ <simpara>
   When relying on either implicit or explicit random seeding, duplications will appear
   much earlier. Duplicated seeds are expected with 50&#37; probability after less than
   80,000 randomly generated seeds according to the birthday problem. A 10&#37; probability
   of a duplicated seed happens after randomly generating roughly 30,000 seeds.
- </para>
- <para>
+ </simpara>
+ <simpara>
   This makes Mt19937 unsuitable for applications where duplicated sequences must not happen with
   more than a negligible probability. If reproducible seeding is required, both the
   <classname>Random\Engine\Xoshiro256StarStar</classname> and <classname>Random\Engine\PcgOneseq128XslRr64</classname>
   engines support much larger seeds that are unlikely to collide randomly. If reproducibility
   is not required, the <classname>Random\Engine\Secure</classname> engine provides cryptographically
   secure randomness.
- </para>
+ </simpara>
 </caution>'>
 
 <!-- Notes -->
@@ -108,12 +112,6 @@ ve yakalanmamış bir istisna varsa çağrılmaz.</para></note>'>
 değişiklikler bu işlevin döndürdüğü değerlere yansıtılır. PHP 7 ve
 sonrasında, bağımsız değişkenler değerleriyle aktarılmışsa ayrıca geçerli
 değerler de döndürülür.</para></note>'>
-
-<!ENTITY note.funcnoparam '<note xmlns="http://docbook.org/ns/docbook">
-<para>Bu işlev mevcut etki alanına bağımlı olduğundan bağımsız değişken
-ayrıntılarını saptamak için bir işlev bağımsız değişkeni olarak kullanılamaz.
-Eğer bu değerin aktarılması gerekli ise sonuçlar bir
-değişkene atanmalı ve bu değişken aktarılmalıdır.</para></note>'>
 
 <!ENTITY note.func-named-params '<note xmlns="http://docbook.org/ns/docbook">
 <para>PHP 8.0.0 itibariyle, func_*() işlev ailesindeki işlevlerin tüm
@@ -272,54 +270,17 @@ işlev üzerinden aktarımına izin verilecekse, kullanıcının bazı komutlar
 veya <function>escapeshellcmd</function> işlevleri
 kullanılabilir.</para></warning>'>
 
-<!ENTITY warn.experimental '<warning xmlns="http://docbook.org/ns/docbook">
-<simpara>Bu eklenti <emphasis>DENEYSELDİR</emphasis>. Bu eklentinin davranışı,
-işlev isimleri ve tüm belgeleri PHP&apos;nin sonraki sürümlerinde hiçbir duyuru
-yapılmaksızın değiştirilebilir. Bu risk göze alınamayacaksa bu eklenti
-kullanılmamalıdır.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-5-3-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP
-5.3.0&apos;dan beri <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu özelliğe
-kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function.removed-5-3-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı artık
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 5.3.0&apos;da tamamen
-<emphasis>KALDIRILACAKTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-5-3-0.removed-5-4-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 5.3.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 5.4.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-5-3-0.removed-5-4-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 5.3.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 5.4.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-5-5-0 '<warning xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 5.5.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
+<!ENTITY deprecated.function 'Bu işlevin kullanımı önerilmiyor.'>
+<!ENTITY removed.function 'Bu işlev kullanımdan kaldırıldı.'>
 
 <!ENTITY warn.deprecated.feature-5-6-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 5.6.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.0.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 5.6.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.feature-7-1-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 7.1.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-7-1-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.1.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı
+PHP 7.1.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.function-7-0-0.removed-8-0-0 '<warning
@@ -328,27 +289,11 @@ itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup 8.0.0&apos;da tamamen
 <emphasis>KALDIRILMIŞTIR</emphasis>. Bu işleve kesinlikle
 güvenilmemelidir.</simpara></warning>'>
 
-<!ENTITY warn.deprecated.function-7-1-0.removed-7-2-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.1.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.2.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>. Bu işleve kesinlikle
-güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-7-2-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 7.2.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
-
 <!ENTITY warn.deprecated.feature-7-2-0.removed-8-0-0 '<warning
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 7.2.0
 itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 8.0.0&apos;da tamamen
 <emphasis>KALDIRILMIŞTIR</emphasis>. Bu işleve kesinlikle
 güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-7-2-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.2.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.function-7-2-0.removed-8-0-0 '<warning
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.2.0
@@ -372,16 +317,6 @@ itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 8.0.0&apos;da tamamen
 <emphasis>KALDIRILMIŞTIR</emphasis>. Bu işleve kesinlikle
 güvenilmemelidir.</simpara></warning>'>
 
-<!ENTITY warn.deprecated.feature-7-4-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 7.4.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu özelliğe kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-7-4-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.4.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
-Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
-
 <!ENTITY warn.deprecated.function-7-4-0.removed-8-0-0 '<warning
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 7.4.0
 itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 8.0.0&apos;da tamamen
@@ -393,92 +328,63 @@ güvenilmemelidir.</simpara></warning>'>
 </warning>'>
 
 <!ENTITY warn.deprecated.function-8-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 8.0.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.0.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
+<!ENTITY warn.deprecated.feature-8-1-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı
+PHP 8.1.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR.
+Bu özelliğe kesinlikle güvenilmemelidir.</simpara></warning>'>
+
 <!ENTITY warn.deprecated.function-8-1-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 8.1.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.1.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.function-8-2-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 8.2.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.2.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.feature-8-3-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 8.3.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı
+PHP 8.3.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu özelliğe kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY warn.deprecated.function-8-3-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 8.3.0
-itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.3.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
+
+<!ENTITY warn.deprecated.function-8-4-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.4.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
+
+<!ENTITY warn.deprecated.feature-8-5-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı
+PHP 8.5.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+Bu özelliğe kesinlikle güvenilmemelidir.</simpara></warning>'>
+
+<!ENTITY warn.deprecated.function-8-5-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.5.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
+Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
+
+<!ENTITY warn.deprecated.function-8-6-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
+PHP 8.6.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.
 Bu işleve kesinlikle güvenilmemelidir.</simpara></warning>'>
 
 <!ENTITY removed.php.future 'Bu kullanımı önerilmeyen özellik gelecekte
 <emphasis xmlns="http://docbook.org/ns/docbook">kesinlikle
 KALDIRILACAKTIR</emphasis>.'>
 
-<!ENTITY warn.deprecated.function.removed-5-5-0 '<warning
- xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
- <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 5.5.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.alias-5-3-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlev/yöntem takma adının
-kullanımı PHP 5.3.0&apos;dan beri <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu
-işleve/yönteme kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.func-5-4-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP
-5.4.0&apos;dan beri <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu işleve
-kesinlikle güvenilmemelidir.</simpara></warning>'>
-
 <!ENTITY warn.deprecated.alias-5-4-0 '<warning
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu takma adın kullanımı PHP
 5.4.0&apos;dan beri <emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu takma ada
 kesinlikle güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.func-5-5-0 '<warning xmlns="http://docbook.org/ns/docbook">
-<simpara>Bu işlevin kullanımı PHP 5.5.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis>. Bu işleve kesinlikle
-güvenilmemelidir.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-5-5-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 5.5.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-5-5-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 5.5.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-4-1-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 4.1.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.function-5-3-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı PHP 5.3.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.alias-5-3-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu takma adın kullanımı PHP
-5.3.0 itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da
-tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.deprecated.feature-5-6-0.removed-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu özelliğin kullanımı PHP 5.6.0
-itibariyle <emphasis>ÖNERİLMEMEKTE</emphasis> olup PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
-
-<!ENTITY warn.removed.function-7-0-0 '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlev PHP 7.0.0&apos;da
-tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
 
 <!ENTITY warn.removed.function-7-4-0 '<warning
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlev PHP 7.4.0&apos;da
@@ -502,19 +408,19 @@ xmlns="http://docbook.org/ns/docbook"><simpara>Bu takma adın kullanımı PHP
 xmlns="http://docbook.org/ns/docbook"><simpara>Bu takma ad PHP 8.0.0&apos;da
 tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
 
-<!ENTITY warn.experimental.func '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlev
-<emphasis>DENEYSELDİR</emphasis>. Bu işlevin davranışı, ismi
-ve belgeleri PHP&apos;nin sonraki sürümlerinde hiçbir duyuru yapılmaksızın
-değiştirilebilir. Bu risk göze alınamayacaksa bu işlev
-kullanılmamalıdır.</simpara></warning>'>
+<!ENTITY warn.deprecated.alias-8-6-0 '<warning xmlns="http://docbook.org/ns/docbook"><simpara>Bu takma adın kullanımı PHP
+8.6.0 itibariyle <emphasis>ÖNERİLMEMEKTEDİR</emphasis>.</simpara></warning>'>
+
+<!ENTITY warn.removed.feature-8-5-0 '<warning
+xmlns="http://docbook.org/ns/docbook"><simpara>Bu özellik PHP 8.5.0&apos;da
+tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.</simpara></warning>'>
 
 <!ENTITY warn.imaprecodeyaz '<warning xmlns="http://docbook.org/ns/docbook">
 <simpara><link linkend="book.imap">IMAP</link>,
 <link xlink:href="&url.extensions.book.recode;">recode</link> ve
 <link xlink:href="&url.extensions.book.yaz;">YAZ</link> eklentileri, aynı dahili simgeleri
 paylaştıklarından birlikte kullanılamazlar. Bilgi: Yaz 2.0 ve sonrası bu
-sorundan etkilenmemektedir.</simpara></warning>'>
+sorundan etk ilenmemektedir.</simpara></warning>'>
 
 <!ENTITY warn.install.cgi '<warning xmlns="http://docbook.org/ns/docbook">
 <para>CGI kipinde çalışan bir sunucu
@@ -546,83 +452,17 @@ hatalı IIS sunucu yazılımını saptayıp uyarıları engelleyebilir. Bir
 <function>fsockopen</function> kullanılacaksa uyarıları saptayıp engellemekten
 geliştirici sorumludur.</para></warning>'>
 
-<!ENTITY warn.undocumented.class '
+<!ENTITY warn.undocumented.func '
 <warning xmlns="http://docbook.org/ns/docbook">
  <simpara>
-  Bu sınıf hala belgelendirilmemiştir; sadece özellik ve yöntem listesi
+  Bu işlev hala belgelendirilmemiştir; yalnızca bağımsız değişken listesi
   mevcuttur.
  </simpara>
-</warning>
-'>
-
-<!ENTITY warn.undocumented.func '<warning
-xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlev hala
-belgelendirilmemiştir; sadece bağımsız değişken listesi
-mevcuttur.</simpara></warning>'>
+</warning>'>
 
 <!-- Deprecation and removal warnings designed for use with a list of
      alternatives. See en/reference/regex/functions/ereg.xml and
      en/reference/regex/reference.xml for examples of these in action. -->
-
-<!ENTITY warn.deprecated.function.4-1-0.removed.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu işlevin kullanımı PHP 4.1.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.
-</para><para xmlns="http://docbook.org/ns/docbook">
- Bu işlevin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.deprecated.feature.5-3-0.removed.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu özelliğin kullanımı PHP 5.3.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</para>
-<para xmlns="http://docbook.org/ns/docbook">
- Bu özelliğin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.deprecated.function.5-3-0.removed.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
- Bu işlevin kullanımı PHP 5.3.0&apos;dan beri
- <emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.0.0&apos;da tamamen
- <emphasis>KALDIRILMIŞTIR</emphasis>.</para>
-<para xmlns="http://docbook.org/ns/docbook">
- Bu işlevin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.deprecated.function.5-5-0.removed.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu işlevin kullanımı PHP 5.5.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.0.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.
-</para><para xmlns="http://docbook.org/ns/docbook">
- Bu işlevin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.removed.feature.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu özellik PHP 7.0.0&apos;da tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.
-</para><para xmlns="http://docbook.org/ns/docbook">
-Bu özelliğin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.removed.function.7-0-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu işlev PHP 7.0.0&apos;da tamamen <emphasis>KALDIRILMIŞTIR</emphasis>.
-</para><para xmlns="http://docbook.org/ns/docbook">
-Bu işlevin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.deprecated.feature.7-1-0.removed.7-2-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu özelliğin kullanımı PHP 7.1.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.2.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.</para>
-<para xmlns="http://docbook.org/ns/docbook">
- Bu özelliğin yerine kulllanılabilecekler:</para>'>
-
-<!ENTITY warn.deprecated.function.7-1-0.removed.7-2-0.alternatives '
-<para xmlns="http://docbook.org/ns/docbook">
-Bu işlevin kullanımı PHP 7.1.0&apos;dan beri
-<emphasis>ÖNERİLMEMEKTEDİR</emphasis> ve PHP 7.2.0&apos;da tamamen
-<emphasis>KALDIRILMIŞTIR</emphasis>.
-</para><para xmlns="http://docbook.org/ns/docbook">
-Bu işlevin yerine kulllanılabilecekler:</para>'>
 
 <!ENTITY warn.deprecated.function-8-1-0.alternatives '
 <warning xmlns="http://docbook.org/ns/docbook"><simpara>Bu işlevin kullanımı
@@ -635,8 +475,6 @@ kulllanılabilecekler:</para>'>
 
 <!ENTITY version.exists.asof 'Mevcut olduğu PHP sürümleri: '>
 
-<!ENTITY version.trunk.changelog 'Gelecek'>
-
 <!ENTITY no.function.parameters '<para
 xmlns="http://docbook.org/ns/docbook">Bu işlevin bağımsız değişkeni yoktur.</para>'>
 
@@ -645,12 +483,6 @@ Yukarıdaki örneğin çıktısı:</para>'>
 
 <!ENTITY example.outputs.5 '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneğin PHP 5 çıktısı:</para>'>
-
-<!ENTITY example.outputs.53 '<para xmlns="http://docbook.org/ns/docbook">
-Yukarıdaki örneğin PHP 5.3 çıktısı:</para>'>
-
-<!ENTITY example.outputs.54 '<para xmlns="http://docbook.org/ns/docbook">
-Yukarıdaki örneğin PHP 5.4 çıktısı:</para>'>
 
 <!ENTITY example.outputs.55 '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneğin PHP 5.5 çıktısı:</para>'>
@@ -666,9 +498,6 @@ Yukarıdaki örneğin PHP 7.0 çıktısı:</para>'>
 
 <!ENTITY example.outputs.71 '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneğin PHP 7.1 çıktısı:</para>'>
-
-<!ENTITY example.outputs.72 '<para xmlns="http://docbook.org/ns/docbook">
-Yukarıdaki örneğin PHP 7.2 çıktısı::</para>'>
 
 <!ENTITY example.outputs.73 '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneğin PHP 7.3 çıktısı:</para>'>
@@ -701,6 +530,10 @@ Yukarıdaki örneğin PHP 8.3 çıktısı şuna benzer:</para>'>
 
 <!ENTITY example.outputs.84.similar '<para xmlns="http://docbook.org/ns/docbook">Yukarıdaki örneğin PHP 8.4 çıktısı şuna benzer:</para>'>
 
+<!ENTITY example.outputs.85.similar '<simpara xmlns="http://docbook.org/ns/docbook">Yukarıdaki örneğin PHP 8.5 çıktısı şuna benzer:</simpara>'>
+
+<!ENTITY example.outputs.86.similar '<simpara xmlns="http://docbook.org/ns/docbook">Yukarıdaki örneğin PHP 8.6 çıktısı şuna benzer:</simpara>'>
+
 <!ENTITY example.outputs.32bit '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneğin 32 bitlik makinelerdeki çıktısı:</para>'>
 
@@ -712,12 +545,6 @@ Yukarıdaki örnek şuna benzer bir çıktı üretir:</para>'>
 
 <!ENTITY examples.outputs '<para xmlns="http://docbook.org/ns/docbook">
 Yukarıdaki örneklerin çıktısı:</para>'>
-
-<!ENTITY examples.outputs.32bit '<para xmlns="http://docbook.org/ns/docbook">
-Yukarıdaki örneklerin 32 bitlik makinelerdeki çıktısı:</para>'>
-
-<!ENTITY examples.outputs.64bit '<para xmlns="http://docbook.org/ns/docbook">
-Yukarıdaki örneklerin 64 bitlik makinelerdeki çıktısı:</para>'>
 
 <!ENTITY array.resetspointer '<note xmlns="http://docbook.org/ns/docbook">
 <simpara>Bu işlev <link linkend="language.types.array">dizi</link>yi
@@ -842,17 +669,9 @@ sayısıdır. Büyük bayt değerleri için kullanılabilecek birimlerin göster
 hakkında bilgiyi <link linkend="faq.using.shorthandbytes">bu SSS</link>
 altında bulabilirsiniz.</simpara>'>
 
-<!ENTITY info.deprecated.alias 'Geriye uyumluluk adına, kullanımı önerilmese
-de şu takma ad kullanılabilir: '>
-
 <!ENTITY info.function.alias 'Bu işlev şu işlevin takma adıdır: '>
 
 <!ENTITY info.method.alias 'Bu yöntem şu yöntemin takma adıdır: '>
-
-<!ENTITY info.function.alias.deprecated '<simpara
-xmlns="http://docbook.org/ns/docbook">Bu takma ad, PHP&apos;nin
-ileri sürümlerinde kaldırılabileceğinden kullanılması önerilmemektedir ve
-şimdilik sadece geriye uyumluluk adına mevcuttur.</simpara>'>
 
 <!ENTITY ext.windows.path.dll 'Bu eklentinin çalışabilmesi için bazı
 <acronym xmlns="http://docbook.org/ns/docbook">DLL</acronym> dosyalarının
@@ -875,15 +694,7 @@ kılavuzlarına da bakınız: '>
 <!ENTITY style.oop 'Nesne yönelimli kullanım'>
 <!ENTITY style.procedural 'Yordamsal kullanım'>
 
-<!ENTITY resource '<link xmlns="http://docbook.org/ns/docbook"
-linkend="language.types.resource">resource</link>'>
-
-<!ENTITY foreach '<link xmlns="http://docbook.org/ns/docbook"
-linkend="control-structures.foreach">foreach</link>'>
-
 <!ENTITY match '<link xmlns="http://docbook.org/ns/docbook" linkend="control-structures.match">match</link>'>
-
-<!ENTITY yield '<link xmlns="http://docbook.org/ns/docbook" linkend="control-structures.yield">yield</link>'>
 
 <!ENTITY parameter.context '<literal
 xmlns="http://docbook.org/ns/docbook">Bağlamlar</literal> ile ilgili ayrıntılı
@@ -905,8 +716,28 @@ yollarda da aranır.'>
  </entry>
 </row>'>
 
-<!ENTITY return.falseforfailure ' başarısızlık durumunda &false; döner'>
+<!ENTITY return.type.true.83 '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.3.0</entry>
+ <entry>
+  Dönüş türü artık &true;;evvelce, <type>bool</type> idi.
+ </entry>
+</row>'>
 
+<!ENTITY return.type.true.84 '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.4.0</entry>
+ <entry>
+  Dönüş türü artık &true;;evvelce, <type>bool</type> idi.
+ </entry>
+</row>'>
+
+<!ENTITY return.type.true.85 '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.5.0</entry>
+ <entry>
+  Dönüş türü artık &true;;evvelce, <type>bool</type> idi.
+ </entry>
+</row>'>
+
+<!ENTITY return.falseforfailure ' başarısızlık durumunda &false; döner'>
 <!ENTITY return.falseforfailure.style.procedural '&style.procedural;
 başarısızlık durumunda &false; döndürür.'>
 
@@ -956,11 +787,26 @@ işleci</link> kullanılabilir.</simpara></warning>'>
 <!ENTITY standard.changelog.binary-safe-string-comparison '<row xmlns="http://docbook.org/ns/docbook">
  <entry>8.2.0</entry>
  <entry>
-  Bu işlev artık <literal>-1</literal> veya <literal>1</literal> döndürüyor,
-  evvelce pozitif vaya negatif bir sayı döndürürdü.
+  Bu işlevin, dizge uzunluklarının eşit olmadığı durumlarda artık
+  <code>strlen($string1) - strlen($string2)</code> değerini döndüreceği
+  garanti edilmemektedir; bunun yerine <literal>-1</literal> veya
+  <literal>1</literal> değerini döndürebilir.
  </entry>
 </row>
 '>
+
+<!ENTITY standard.changelog.base-conversion-precision-notice '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.6.0</entry>
+ <entry>
+  Sayı <constant>PHP_INT_MAX</constant> değerinden büyük olduğunda,
+  dönüştürme sırasında hassasiyet kaybı yaşandığı için artık <constant>E_NOTICE</constant> hatası üretiliyor.
+ </entry>
+</row>'>
+
+<!ENTITY standard.note.base-conversion-precision-notice '<simpara xmlns="http://docbook.org/ns/docbook">
+ PHP 8.6.0 itibariyle, sayı <constant>PHP_INT_MAX</constant> değerinden
+ büyük olduğunda bir <constant>E_NOTICE</constant> yayınlanıyor.
+</simpara>'>
 
 <!-- FileInfo -->
 <!ENTITY fileinfo.parameters.finfo '<para xmlns="http://docbook.org/ns/docbook">
@@ -976,6 +822,8 @@ işleci</link> kullanılabilir.</simpara></warning>'>
 </row>'>
 
 <!-- OpenSSL -->
+<!ENTITY openssl.constant.available 'Kullanılabilirliğin başladığı sürüm: PHP '>
+
 <!ENTITY openssl.param.x509 '<varlistentry xmlns="http://docbook.org/ns/docbook">
  <term><parameter>sertifika</parameter></term>
  <listitem>
@@ -996,22 +844,7 @@ işleci</link> kullanılabilir.</simpara></warning>'>
  </listitem>
 </varlistentry>'>
 
-<!ENTITY openssl.param.key '<varlistentry xmlns="http://docbook.org/ns/docbook">
- <term><parameter>key</parameter></term>
- <listitem>
-  <para>
-   Geçerli değerler <xref linkend="openssl.certparams" /> sayfasında
-   bulunabilir.
-  </para>
- </listitem>
-</varlistentry>'>
-
 <!-- Image (GD) Notes -->
-
-<!ENTITY note.config.t1lib '<note xmlns="http://docbook.org/ns/docbook">
-<simpara>Bu işlev sadece, PHP,
-<option role="configure">--with-t1lib[=DİZİN]</option> seçeneği ile
-derlenmişse kullanılabilir.</simpara></note>'>
 
 <!ENTITY note.freetype '<note xmlns="http://docbook.org/ns/docbook">
 <simpara>Bu işlev sadece, PHP, freetype desteği
@@ -1179,11 +1012,6 @@ kullanılabilir.</simpara>'>
 <!ENTITY gd.constants.interpolation '<simpara xmlns="http://docbook.org/ns/docbook">
 PHP 5.5.0 ve sorasında <function>imagesetinterpolation</function> ile
 birlikte kullanılabilir.</simpara>'>
-
-<!ENTITY gd.changlog.t1lib '<row xmlns="http://docbook.org/ns/docbook">
-<entry>7.0.0</entry><entry>T1Lib desteği PHP&apos;den kaldırıldı,
-dolayısıyla bu işlev de kaldırıldı.</entry>
-</row>'>
 
 <!ENTITY gd.deprecated.gd-formats '<warning xmlns="http://docbook.org/ns/docbook"><simpara>
 GD ve GD2 görüntü biçemleri libgd&apos;nin tescilli görüntü biçemleridir.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: 14767af0f05dffa6fdb9b49e1a1f4e9ca7022a60 Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: e079b2a53251ac649dbcf055e604acb2a4ffa513 Maintainer: nilgun Status: ready -->
 <reference xml:id="class.sqlite3stmt" role="class" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude">
 
  <title>SQLite3Stmt sınıfı</title>
@@ -12,6 +12,10 @@
    &reftitle.intro;
    <para>
     SQLite 3 eklentisi için hazır deyimleri içeren sınıf.
+    Örnekler, <methodname>SQLite3::prepare</methodname> aracılığıyla elde
+    edilir. <methodname>SQLite3Stmt::execute</methodname> yönteminin çağrılması
+    sorguyu çalıştırır ve sonuç kümeleri için bir
+    <classname>SQLite3Result</classname> nesnesi döndürür.
    </para>
   </section>
 <!-- }}} -->
@@ -25,17 +29,79 @@
      <classname>SQLite3Stmt</classname>
     </ooclass>
 
+    <classsynopsisinfo role="comment">&Constants;</classsynopsisinfo>
+    <fieldsynopsis>
+     <modifier>public</modifier>
+     <modifier>const</modifier>
+     <type>int</type>
+     <varname linkend="sqlite3stmt.constants.explain-mode-prepared">SQLite3Stmt::EXPLAIN_MODE_PREPARED</varname>
+     <initializer>0</initializer>
+    </fieldsynopsis>
+    <fieldsynopsis>
+     <modifier>public</modifier>
+     <modifier>const</modifier>
+     <type>int</type>
+     <varname linkend="sqlite3stmt.constants.explain-mode-explain">SQLite3Stmt::EXPLAIN_MODE_EXPLAIN</varname>
+     <initializer>1</initializer>
+    </fieldsynopsis>
+    <fieldsynopsis>
+     <modifier>public</modifier>
+     <modifier>const</modifier>
+     <type>int</type>
+     <varname linkend="sqlite3stmt.constants.explain-mode-explain-query-plan">SQLite3Stmt::EXPLAIN_MODE_EXPLAIN_QUERY_PLAN</varname>
+     <initializer>2</initializer>
+    </fieldsynopsis>
+
     <classsynopsisinfo role="comment">&Methods;</classsynopsisinfo>
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.sqlite3stmt')/db:refentry/db:refsect1[@role='description']/descendant::db:constructorsynopsis[@role='SQLite3Stmt'])">
-     <xi:fallback/>
-    </xi:include>
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.sqlite3stmt')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='SQLite3Stmt'])">
-     <xi:fallback/>
-    </xi:include>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.sqlite3stmt')/db:refentry/db:refsect1[@role='description']/descendant::db:constructorsynopsis[@role='SQLite3Stmt'])"/>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.sqlite3stmt')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='SQLite3Stmt'])"/>
    </classsynopsis>
 <!-- }}} -->
-
   </section>
+
+  <!-- {{{ SQLite3Stmt constants -->
+  <section xml:id="sqlite3stmt.constants">
+   &reftitle.constants;
+   <variablelist>
+
+    <varlistentry xml:id="sqlite3stmt.constants.explain-mode-prepared">
+     <term><constant>SQLite3Stmt::EXPLAIN_MODE_PREPARED</constant></term>
+     <listitem>
+      <simpara>
+       Deyim, normal "hazırlanmış deyim" kipinde çalışır
+       (<literal>EXPLAIN</literal> içermez). libsqlite &gt;= 3.43.0 sürümüyle
+       derlendiğinde, PHP 8.5.0 ve sonraki sürümlerde kullanılabilir.
+      </simpara>
+     </listitem>
+    </varlistentry>
+
+    <varlistentry xml:id="sqlite3stmt.constants.explain-mode-explain">
+     <term><constant>SQLite3Stmt::EXPLAIN_MODE_EXPLAIN</constant></term>
+     <listitem>
+      <simpara>
+       Deyim, sanki başına <literal>EXPLAIN</literal> eklenmiş gibi çalışır ve
+       sanal makineden işlemci kodu (opcode) bilgilerini döndürür.
+       PHP 8.5.0 sürümünden itibaren, libsqlite &gt;= 3.43.0 ile derlendiğinde
+       kullanılabilir.
+      </simpara>
+     </listitem>
+    </varlistentry>
+
+    <varlistentry xml:id="sqlite3stmt.constants.explain-mode-explain-query-plan">
+     <term><constant>SQLite3Stmt::EXPLAIN_MODE_EXPLAIN_QUERY_PLAN</constant></term>
+     <listitem>
+      <simpara>
+       Deyim, sanki başına <literal>EXPLAIN QUERY PLAN</literal> eklenmiş gibi
+       çalışır ve üst düzey sorgu planı bilgilerini döndürür. PHP 8.5.0
+       sürümünden itibaren, libsqlite &gt;= 3.43.0 ile derlendiğinde
+       kullanılabilir.
+      </simpara>
+     </listitem>
+    </varlistentry>
+
+   </variablelist>
+  </section>
+<!-- }}} -->
 
  </partintro>
 
