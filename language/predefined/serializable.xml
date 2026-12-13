@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: 4d17b7b4947e7819ff5036715dd706be87ae4def Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 72d861de4970c2dbc84c391c1a4caab4a10a91fa Maintainer: nilgun Status: ready -->
 <!-- CREDITS: haluk -->
 <reference xml:id="class.serializable" role="class" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude">
 
@@ -19,14 +19,14 @@
     Bu arayüzü gerçekleyen sınıflar
     <link linkend="object.sleep">__sleep()</link> ve
     <link linkend="object.wakeup">__wakeup()</link>
-    işlevlerini desteklemezler. Bir örneğin
-    dizgeleştirilmesi gerektiğinde <code>serialize</code> yöntemi çağrılır.
-    Bunun <code>__destruct()</code> çağırmak veya yöntem içinde tanımlanmamış
-    bir işlemi yapmak gibi bir yan etkisi yoktur. Dizgeleştirilmiş nesne
-    yeniden oluşturulmak istendiğinde sınıf bilinmekte olur ve kurucu olarak
-    <code>__construct()</code> yerine ilgili <code>unserialize()</code>
-    yöntemi çağrılır. Eğer standart kurucuyu çalıştırmak isterseniz bunu
-    yöntemin içinde yapmanız gerekir.
+    işlevlerini desteklemezler. Bir örneğin dizgeleştirilmesi gerektiğinde
+    <methodname>serialize</methodname> yöntemi çağrılır. Bunun
+    <methodname>__destruct</methodname> çağırmak veya yöntem içinde
+    tanımlanmamış bir işlemi yapmak gibi bir yan etkisi yoktur.
+    Dizgeleştirilmiş nesne yeniden oluşturulmak istendiğinde sınıf bilinmekte
+    olur ve kurucu olarak <methodname>__construct</methodname> yerine ilgili
+    <methodname>unserialize</methodname> yöntemi çağrılır. Eğer standart
+    kurucuyu çalıştırmak isterseniz bunu yöntemin içinde yapmanız gerekir.
    </para>
 
    <warning>
@@ -38,8 +38,36 @@
      gerçekleyen bir sınıf bunun önerilmediğini belirten bir uyarı üretir.
     </para>
    </warning>
+
+   <simpara>
+    New code should use the
+    <link linkend="object.serialize">__serialize()</link> and
+    <link linkend="object.unserialize">__unserialize()</link> magic methods
+    instead, available as of PHP 7.4.0.
+    When a class declares both them and this interface,
+    <function>serialize</function> always uses
+    <link linkend="object.serialize">__serialize()</link> and never reaches
+    <methodname>Serializable::serialize</methodname>.
+    Unserializing is decided by the format of the data instead: a payload
+    written by PHP 7.4.0 or later is read by
+    <link linkend="object.unserialize">__unserialize()</link>, one written
+    before it is still read by
+    <methodname>Serializable::unserialize</methodname>.
+    Implementing <interfacename>Serializable</interfacename> therefore remains
+    of use for reading such older payloads, and for satisfying a
+    <interfacename>Serializable</interfacename> type declaration; declaring all
+    four methods covers every case, and avoids the deprecation notice.
+   </simpara>
+
+   <note>
+    <simpara>
+     The magic methods have no interface of their own, so a class which
+     declares them without implementing
+     <interfacename>Serializable</interfacename> is not an instance of it.
+     <function>method_exists</function> is the way to detect them.
+    </simpara>
+   </note>
   </section>
-<!-- }}} -->
 
   <section xml:id="serializable.synopsis">
    &reftitle.interfacesynopsis;
@@ -52,9 +80,7 @@
     </oointerface>
 
     <classsynopsisinfo role="comment">&Methods;</classsynopsisinfo>
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.serializable')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='Serializable'])">
-     <xi:fallback/>
-    </xi:include>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.serializable')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='Serializable'])"/>
    </classsynopsis>
 <!-- }}} -->
 
@@ -62,46 +88,58 @@
 
   <section xml:id="serializable.examples">
    &reftitle.examples;
-   <example xml:id="serializable.example.basic"><!-- {{{ -->
-    <title>- Temel kullanım</title>
+   <example xml:id="serializable.example.basic">
+    <title>Supporting PHP 7.1.0 through 7.3.0</title>
+    <simpara>
+     The magic methods carry the serialized form, and the interface methods
+     delegate to them, so that a single representation serves both.
+    </simpara>
     <programlisting role="php">
 <![CDATA[
 <?php
-class obj implements Serializable {
-    private $data;
-    public function __construct() {
-        $this->data = "My private data";
+
+class Task implements Serializable
+{
+    private $label;
+
+    public function __construct($label)
+    {
+        $this->label = $label;
     }
-    public function serialize() {
-        return serialize($this->data);
+
+    public function __serialize(): array
+    {
+        return ['label' => $this->label];
     }
-    public function unserialize($data) {
-        $this->data = unserialize($data);
+
+    // PHP 7.4.0 da asla çağrılmaz
+    public function serialize()
+    {
+        return serialize($this->__serialize());
     }
-    public function getData() {
-        return $this->data;
+    // veri evvelce yazıldığı için PHP 7.4.0 da çağrılır
+    public function unserialize($data)
+    {
+        $this->__unserialize(unserialize($data));
     }
 }
 
-$obj = new obj;
-$ser = serialize($obj);
-
-var_dump($ser);
-
-$newobj = unserialize($ser);
-
-var_dump($newobj->getData());
+var_dump(serialize(new Task('deploy')));
 ?>
 ]]>
     </programlisting>
-    &example.outputs.similar;
+    &example.outputs;
     <screen>
 <![CDATA[
-string(38) "C:3:"obj":23:{s:15:"My private data";}"
-string(15) "My private data"
+string(40) "O:4:"Task":1:{s:5:"label";s:6:"deploy";}"
 ]]>
     </screen>
-   </example><!-- }}} -->
+    <simpara>
+     PHP 7.4.0 öncesinde, aynı kod bunun yerine arayüz üzerinden
+     dizgeleştirme yapar ve şu çıktıyı verir:
+     <literal>string(47) "C:4:"Task":31:{a:1:{s:5:"label";s:6:"deploy";}}"</literal>.
+    </simpara>
+   </example>
   </section>
 
 
