@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: 4d17b7b4947e7819ff5036715dd706be87ae4def Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 029f19dbc090e4d249a23c0ab087d47059b37adc Maintainer: nilgun Status: ready -->
 <reference xml:id="class.weakreference" role="class" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude">
 
  <title>WeakReference sınıfı</title>
@@ -11,9 +11,16 @@
   <section xml:id="weakreference.intro">
    &reftitle.intro;
    <para>
-    Zayıf gönderimler, programcının, nesnenin yok edilmesini engellemeyen
-    bir nesneye gönderim tutmasına izin verir. Önbellek benzeri yapıları
-    gerçeklemek için kullanışlıdır.
+    Zayıf başvurular (weak references), yazılımcının bir nesneye, söz konusu
+    nesnenin yok edilmesini engellemeksizin bir başvuru tutabilmesini sağlar.
+    Bunlar, önbellek (cache) benzeri yapılar oluşturmak için kullanışlıdır.
+    Eğer özgün nesne yok edilmişse,
+    <methodname>WeakReference::get</methodname> yöntemi çağrıldığında &null;
+    değer döner. Özgün nesne, kendisine ait
+    <link linkend="features.gc.refcounting-basics">başvuru sayacı
+    (refcount)</link> sıfıra düştüğünde yok edilir; zayıf başvurular
+    oluşturmak, başvurulan nesnenin <literal>refcount</literal> değerini
+    artırmaz.
    </para>
    <para>
     <classname>WeakReference</classname> örnekleri dizileştirilemez.
@@ -32,12 +39,8 @@
     </ooclass>
 
     <classsynopsisinfo role="comment">&Methods;</classsynopsisinfo>
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.weakreference')/db:refentry/db:refsect1[@role='description']/descendant::db:constructorsynopsis[@role='WeakReference'])">
-     <xi:fallback/>
-    </xi:include>
-    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.weakreference')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='WeakReference'])">
-     <xi:fallback/>
-    </xi:include>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.weakreference')/db:refentry/db:refsect1[@role='description']/descendant::db:constructorsynopsis[@role='WeakReference'])"/>
+    <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('class.weakreference')/db:refentry/db:refsect1[@role='description']/descendant::db:methodsynopsis[@role='WeakReference'])"/>
    </classsynopsis>
 <!-- }}} -->
 
@@ -51,6 +54,7 @@
      <programlisting role="php">
 <![CDATA[
 <?php
+
 $obj = new stdClass;
 $weakref = WeakReference::create($obj);
 var_dump($weakref->get());
@@ -69,6 +73,29 @@ NULL
      </screen>
     </example>
    </para>
+  </section>
+
+  <section role="changelog">
+   &reftitle.changelog;
+   <informaltable>
+    <tgroup cols="2">
+     <thead>
+      <row>
+       <entry>&Version;</entry>
+       <entry>&Description;</entry>
+      </row>
+     </thead>
+     <tbody>
+      <row>
+       <entry>8.4.0</entry>
+       <entry>
+        <methodname>WeakReference::__debugInfo</methodname> çıktısı artık
+        başvurulan nesneyi veya başvuru geçersizse &null; içeriyor.
+       </entry>
+      </row>
+     </tbody>
+    </tgroup>
+   </informaltable>
   </section>
 
  </partintro>
