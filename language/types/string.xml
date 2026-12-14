@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: affa37e16f562d9297e83b2e21ec416aadc8b72d Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: a4297e941b14d0cb3513c52aa0571c781eaa8cdc Maintainer: nilgun Status: ready -->
 <sect1 xml:id="language.types.string">
  <title>string</title>
  <para>
-  Bir dize <type>string</type> türünde bir sayıl değer olup bir dizi
-  tek baytlık karakterden oluşur. Yani, olası karakter sayısı 256'dan
-  ibarettir. Bu yüzden PHP Unicode için yerleşik desteğe sahip olamıyor.
-  <link linkend="language.types.string.details">Dize türünün ayrıntıları</link>
+  <type>String</type> (dizge), bir bayt dizisidir. Bir dizge, UTF-8 gibi bir
+  kodlama biçiminde metin barındırabilir; ancak
+  <type>string</type> türünün kendisi, kullanılan kodlamayı takip etmez
+  veya baytları Unicode karakterleri olarak yorumlamaz.
+  <link linkend="language.types.string.details">Dizge türünün ayrıntıları</link>
   belgesine bakınız.
  </para>
 
  <note>
   <simpara>
-   32 bitlik derlemelerde, dize uzunluğu en fazla 2GB (2147483647 bayt)
+   32 bitlik derlemelerde, dizge uzunluğu en fazla 2GB (2147483647 bayt)
    olabilir.
   </simpara>
  </note>
@@ -27,13 +28,13 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     <link linkend="language.types.string.syntax.single">tek tırnaklı dize
+     <link linkend="language.types.string.syntax.single">tek tırnaklı dizge
      </link>
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <link linkend="language.types.string.syntax.double">çift tırnaklı dize
+     <link linkend="language.types.string.syntax.double">çift tırnaklı dizge
      </link>
     </simpara>
    </listitem>
@@ -52,15 +53,15 @@
   </itemizedlist>
 
   <sect3 xml:id="language.types.string.syntax.single">
-   <title>Tek tırnaklı dizeler</title>
+   <title>Tek tırnaklı dizgeler</title>
 
    <para>
-    Bir dizeyi belirtmenin en basit yolu dizeyi tek tırnak
+    Bir dizgeyi belirtmenin en basit yolu dizgeyi tek tırnak
     (<literal>'</literal>) imlerinin arasına almaktır.
    </para>
 
    <para>
-    Tek tırnaklı bir dize içinde tek tırnağı sayıl değeriyle kullanmak
+    Tek tırnaklı bir dizge içinde tek tırnağı sayıl değeriyle kullanmak
     isterseniz önüne bir tersbölü imi getirmelisiniz (<literal>\</literal>).
     Bir tersbölü imini sayıl değeriyle kullanmak isterseniz onun da önüne bir
     tersbölü imi getirmelisiniz (<literal>\\</literal>). Tersbölü imini
@@ -74,47 +75,48 @@
      <link linkend="language.types.string.syntax.double">çift tırnak</link> ve
      <link linkend="language.types.string.syntax.heredoc">yorumlu metin</link>
      sözdizimlerinin aksine, <link linkend="language.variables">değişkenler</link>
-     ve özel karakterlerin öncelemleri tek tırnaklı dizelerin içinde
-     kullanıldıklarında yorumlanmazlar.
+     ve özel karakterlerin öncelemleri tek tırnaklı dizgelerin içinde
+     kullanıldıklarında yorumlanmaz.
     </simpara>
    </note>
 
-   <informalexample>
+   <example>
+    <title>- Sözdizimi Çeşitlemeleri</title>
     <programlisting role="php">
 <![CDATA[
 <?php
-echo 'Bu basit bir dizedir';
+echo 'Bu basit bir dizgedir', PHP_EOL;
 
-echo 'Dizgelerin içinde satırsonu karakterlerini
+echo 'Dizgelerin içinde satır sonu karakterlerini
 tıpkı buradaki gibi
-kullanabilirsiniz';
+kullanabilirsiniz', PHP_EOL;
 
 // Çıktısı: Arnold dedi ki: "I'll be back"
-echo 'Arnold dedi ki: "I\'ll be back"';
+echo 'Arnold dedi ki: "I\'ll be back"', PHP_EOL;
 
 // Çıktısı: You deleted C:\*.*?
-echo 'You deleted C:\\*.*?';
+echo 'You deleted C:\\*.*?', PHP_EOL;
 
 // Çıktısı: You deleted C:\*.*?
-echo 'You deleted C:\*.*?';
+echo 'You deleted C:\*.*?', PHP_EOL;
 
 // Çıktısı: This will not expand: \n a newline
-echo 'This will not expand: \n a newline';
+echo 'This will not expand: \n a newline', PHP_EOL;
 
 // Çıktısı: Variables do not $expand $either
-echo 'Variables do not $expand $either';
+echo 'Variables do not $expand $either', PHP_EOL;
 ?>
 ]]>
     </programlisting>
-   </informalexample>
+   </example>
 
   </sect3>
 
   <sect3 xml:id="language.types.string.syntax.double">
-   <title>Çift tırnaklı dizeler</title>
+   <title>Çift tırnaklı dizgeler</title>
 
    <para>
-    Eğer bir dize çift tırnak (") içine alınmışsa PHP, aşağıdaki özel
+    Eğer bir dizge çift tırnak (") içine alınmışsa PHP, aşağıdaki özel
     karakter öncelemlerini yorumlayacaktır:
    </para>
 
@@ -132,7 +134,7 @@ echo 'Variables do not $expand $either';
      <tbody>
       <row>
        <entry><literal>\n</literal></entry>
-       <entry>satırsonu (LF veya ASCII 10 (0x0A))</entry>
+       <entry>satır sonu (LF veya ASCII 10 (0x0A))</entry>
       </row>
       <row>
        <entry><literal>\r</literal></entry>
@@ -185,7 +187,7 @@ echo 'Variables do not $expand $either';
        <entry><literal>\u{[0-9A-Fa-f]+}</literal></entry>
        <entry>
         Unicode: Bu düzenli ifade ile eşleşen dizilim bir Unicode karakter
-        kodu olup, dizeye karakter kodunun UTF-8 gösterimini çıktılar.
+        kodu olup, dizgeye karakter kodunun UTF-8 gösterimini çıktılar.
         Kod kaşlı ayraçlarla sarmalanmalıdır
         (örn, <literal>"\u{41}" === "A"</literal>).
        </entry>
@@ -200,9 +202,9 @@ echo 'Variables do not $expand $either';
    </para>
 
    <para>
-    Çift tırnaklı dizelerin en önemli özelliği içerdiği değişkenlerin
-    yorumlanmasıdır. Bu konuda daha ayrıntılı bilgi edinmek için <link
-    linkend="language.types.string.parsing">Değişken çözümleme</link>
+    Çift tırnaklı dizgelerin en önemli özelliği içerdiği değişkenlerin
+    yorumlanmasıdır. Bu konuda daha ayrıntılı bilgi edinmek için
+    <link linkend="language.types.string.parsing">Dizgelerde değerlendirme</link>
     bölümüne bakınız.
    </para>
   </sect3>
@@ -211,19 +213,19 @@ echo 'Variables do not $expand $either';
    <title>Yorumlu metinler</title>
 
    <simpara>
-    Bir dizenin sınırlarını belirlemenin üçüncü yolu, <emphasis>yorumlu
+    Bir dizgenin sınırlarını belirlemenin üçüncü yolu, <emphasis>yorumlu
     metin</emphasis> sözdizimidir. Bir yorumlu metin daima
     <literal>&lt;&lt;&lt;</literal> karakterleri ile başlar ve hemen ardından
-    bir betimleyici ve bir satırsonu karakteri gelir. Asıl dize satırsonu
-    karakterinden sonra yer alır. Dizgenin sonunu belirtmek üzere dizenin
+    bir betimleyici ve bir satır sonu karakteri gelir. Asıl dizge satır sonu
+    karakterinden sonra yer alır. Dizgenin sonunu belirtmek üzere dizgenin
     sonuna, baştaki betimleyici konur.
    </simpara>
 
    <simpara>
-    Kapanış betimleyicisinin dizeden sonraki satırın başında olması
-    gerekmez. Boşluk veya sekme karakterleriyle girintilenebilir. Bu durumda
-    girinti miktarı dizedeki tüm satırlardan ayıklanır. PHP 7.3.0 öncesinde
-    kapanış betimleyicisinin satırın başında olması
+    Kapanış betimleyicisi, boşluklar veya sekmeler (tab) kullanılarak
+    girintilenebilir. Ardından, heredoc dizisindeki her satırın başından, kapanış
+    betimleyicisinin girintisine eşit miktarda boşluk kaldırılır. PHP 7.3.0
+    öncesinde kapanış betimleyicisinin satırın başında olması
     <emphasis>gerekirdi</emphasis>.
    </simpara>
 
@@ -237,7 +239,7 @@ echo 'Variables do not $expand $either';
     <programlisting role="php">
 <![CDATA[
 <?php
-// girintisiz
+// girintisiz kapanış betimleyicisi
 echo <<<END
       a
      b
@@ -245,49 +247,51 @@ echo <<<END
 \n
 END;
 
-// 4 boşluk girintili
+// kapanış betimleyicisi 3 boşluk girintili
+// 3 boşluk her satırdan ayıklanır
 echo <<<END
       a
      b
     c
-    END;
-]]>
-    </programlisting>
-    &example.outputs.73;
-    <screen>
-<![CDATA[
-      a
-     b
-    c
-
-  a
- b
-c
-]]>
-    </screen>
-   </example>
-
-   <simpara>
-    Kapanış betimleyicisi, dizedeki tüm satırlardan daha uzun girintilenmişse
-    <classname>ParseError</classname> istisnası yavrulanır:
-   </simpara>
-
-   <example>
-    <title>- Kapanış betimleyicisi, dizedeki tüm satırlardan daha uzun girintilenmemeli</title>
-    <programlisting role="php">
-<![CDATA[
-<?php
-echo <<<END
-  a
- b
-c
    END;
 ]]>
     </programlisting>
     &example.outputs.73;
     <screen>
 <![CDATA[
-PHP Parse error:  Invalid body indentation level (expecting an indentation level of at least 3) in example.php on line 4
+      a
+     b
+    c
+
+   a
+  b
+ c
+]]>
+    </screen>
+   </example>
+
+   <simpara>
+    Heredoc gövdesindeki boş olmayan her satır, en az kapanış betimleyicisi kadar
+    girintilenmelidir. Aksi takdirde, <classname>ParseError</classname> istisnası
+    oluşur:
+   </simpara>
+
+   <example>
+    <title>- Heredoc gövdesinde yetersiz girintileme</title>
+    <programlisting role="php">
+<![CDATA[
+<?php
+echo <<<END
+   a
+  b
+   c
+   END;
+]]>
+    </programlisting>
+    &example.outputs.73;
+    <screen>
+<![CDATA[
+Parse error: Invalid body indentation level (expecting an indentation level of at least 3) in example.php on line 4
 ]]>
     </screen>
    </example>
@@ -295,7 +299,7 @@ PHP Parse error:  Invalid body indentation level (expecting an indentation level
    <simpara>
     Kapanış betimleyicisi ve metin girintilenirken sekmeler kullanılabilir,
     ancak sekmeler ve boşluklar birlikte kullanılmamalıdır. Böyle bir durumda
-    <classname>ParseError</classname> istisnası yavrulanır. Girinti için
+    <classname>ParseError</classname> istisnası oluşur. Girinti için
     sekmeleri ve boşlukları karıştırmak okunabilirliğe zararlı olduğundan bu
     kısıtlamaya gidilmiştir.
    </simpara>
@@ -306,7 +310,7 @@ PHP Parse error:  Invalid body indentation level (expecting an indentation level
     <programlisting role="php">
 <![CDATA[
 <?php
-// Aşağıdaki kod çalışmaz.
+// Aşağıdaki kodların hiçbiri çalışmaz.
 
 // Metin boşluklarla kapanış betimleyici sekmelerle girintilenmiş
 {
@@ -333,13 +337,13 @@ PHP Parse error:  Invalid body indentation level (expecting an indentation level
     &example.outputs.73;
     <screen>
 <![CDATA[
-PHP Parse error:  Invalid indentation - tabs and spaces cannot be mixed in example.php line 8
+Parse error: Invalid indentation - tabs and spaces cannot be mixed in example.php line 8
 ]]>
     </screen>
    </example>
 
    <simpara>
-    Kapanış betimleyicisinin noktalı virgül ve satırsonu ile sonlandırılması
+    Kapanış betimleyicisinin noktalı virgül ve satır sonu ile sonlandırılması
     gerekmez. Örneğin PHP 7.3.0 ve sonrasında aşağıdaki gibi bir kod çalışır:
    </simpara>
 
@@ -379,7 +383,7 @@ array(2) {
     </simpara>
 
     <example>
-     <title>- Metin içindeki kapanış betimleyici dizesi ParseError yavrulatır</title>
+     <title>- Metin içindeki kapanış betimleyicisi <exceptionname>ParseError</exceptionname> oluşturur</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -393,7 +397,7 @@ END, 'd e f'];
      &example.outputs.73;
     <screen>
 <![CDATA[
-PHP Parse error:  syntax error, unexpected identifier "ING", expecting "]" in example.php on line 6
+Parse error: syntax error, unexpected identifier "ING", expecting "]" in example.php on line 5
 ]]>
      </screen>
     </example>
@@ -413,10 +417,10 @@ PHP Parse error:  syntax error, unexpected identifier "ING", expecting "]" in ex
      betimleyici özellikle <emphasis>girintilenmemeli</emphasis>; noktalı
      virgülden önce ve sonra herhangi bir boşluk karakteri bulunmamalıdır.
      Ayrıca, kapanış betimleyicisinden hemen önce gelen karakterin yerel
-     işletim sistemine özgü satırsonu karakteri olması çok önemlidir.
+     işletim sistemine özgü satır sonu karakteri olması çok önemlidir.
      Bu karakter Unix ve macOS için <literal>\n</literal>'dir. Kapanış
      betimleyicisinden (ve olası noktalı virgül karakterinden) sonraki
-     karakter de böyle bir satırsonu karakteri olmalıdır.
+     karakter de böyle bir satır sonu karakteri olmalıdır.
     </simpara>
 
     <simpara>
@@ -474,12 +478,12 @@ EOT;
    </warning>
 
    <para>
-    Yorumlu metinler tıpkı çift tırnaklı dizeler gibi davranırlar. Yorumlu
+    Yorumlu metinler tıpkı çift tırnaklı dizgeler gibi davranırlar. Yorumlu
     metin çift tırnaklar arasına alınmaz ve metin içindeki çift tırnak
     imlerinin tersbölü ile öncelenmesi gerekmez, ancak yukarıda çift tırnaklı
-    dizeler için belirtilen öncelem kodları kullanılabilir. Değişkenler
+    dizgeler için belirtilen öncelem kodları kullanılabilir. Değişkenler
     yorumlanır, fakat yorumlanan metin içinde yer alan karmaşık değişkenler
-    ifade edilirken dizelerde dikkate alınması gerekenler yorumlu metinlerde
+    ifade edilirken dizgelerde dikkate alınması gerekenler yorumlu metinlerde
     de dikkate alınmalıdır.
    </para>
 
@@ -491,7 +495,7 @@ EOT;
 $str = <<<EOD
 Yorumlu metin sözdizimi
 kullanılarak çok sayıda
-satıra bölünmüş dize örneği.
+satıra bölünmüş dizge örneği.
 EOD;
 
 /* Değişkenlerin de kullanıldığı daha karmaşık bir örnek */
@@ -604,8 +608,8 @@ TIRNAKLI;
    <title>Yorumsuz metinler</title>
 
    <para>
-    Yorumlu metinlerin çift tırnaklı dizelere karşılık gelmesi gibi yorumsuz
-    metinler de tek tırnaklı dizelere karşılık gelir. Yorumsuz metinler de
+    Yorumlu metinlerin çift tırnaklı dizgelere karşılık gelmesi gibi yorumsuz
+    metinler de tek tırnaklı dizgelere karşılık gelir. Yorumsuz metinler de
     yorumlular gibi belirtilir ama, <emphasis>yorumsuz metin içinde çözümleme
     yapılmaz</emphasis>. Yorumsuz metinler, PHP kodlarını veya büyük metin
     bloklarını herhangi bir önlem almaksızın içine yerleştirmek için
@@ -616,7 +620,7 @@ TIRNAKLI;
 
    <para>
     Yorumsuz metin de yorumlu metindeki <literal>&lt;&lt;&lt;</literal>
-    dizesini kullanır fakat betimleyicisi tek tırnak içine alınır; yani,
+    dizgesini kullanır fakat betimleyicisi tek tırnak içine alınır; yani,
     şuna benzer: <literal>&lt;&lt;&lt;'EOT'</literal>. Yorumlu metin için
     geçerli tüm diğer kurallar yorumsuz metin için de geçerlidir; özellikle
     de kapanış betimleyici ile ilgili olanlar.
@@ -629,7 +633,7 @@ TIRNAKLI;
 <?php
 $str = <<<'EOD'
 Yorumlu metin sözdizimi kullanılarak çok sayıda satıra bölünmüş
-dize örneği. Tersbölüler daima birebir ele alınır,
+dizge örneği. Tersbölüler daima birebir ele alınır,
 örn, \\ and \'
 EOD;
 ]]>
@@ -638,7 +642,7 @@ EOD;
     <screen>
 <![CDATA[
 Yorumlu metin sözdizimi kullanılarak çok sayıda satıra bölünmüş
-dize örneği. Tersbölüler daima birebir ele alınır,
+dizge örneği. Tersbölüler daima birebir ele alınır,
 örn, \\ and \'
 ]]>
     </screen>
@@ -698,94 +702,172 @@ EOT;
   </sect3>
 
   <sect3 xml:id="language.types.string.parsing">
-   <title>Değişken çözümleme</title>
+   <title>Dizgelerde değerlendirme</title>
 
    <simpara>
-    Bir dize çift tırnaklar arasında veya  bir yorumlu metin olarak
-    belirtilmişse içindeki <link linkend="language.variables"
-    >değişkenler</link> çözümlenir.
+    Bir dizge çift tırnaklar arasında veya  bir yorumlu metin olarak
+    belirtilmişse içine
+    <link linkend="language.variables">değişkenler</link> yerleştirilebilir.
    </simpara>
 
    <simpara>
-    İki sözdizimi türü vardır: Biri <link
-    linkend="language.types.string.parsing.simple">basit</link>, diğeri <link
-    linkend="language.types.string.parsing.complex">karmaşık</link>. Basit
-    sözdizimi en çok kullanılanı ve elverişli olanıdır; bir değişken, bir
-    dizi değeri veya bir nesne özelliğini bir dize içinde en az çabayla
+    İki sözdizimi türü vardır:
+    <link linkend="language.types.string.parsing.basic">temel seviye</link> ve
+    <link linkend="language.types.string.parsing.advanced">ileri seviye</link>.
+    Temel sözdizimi en çok kullanılanı ve elverişli olanıdır; bir değişken, bir
+    dizi değeri veya bir nesne özelliğini bir dizge içinde en az çabayla
     kullanmayı sağlar.
    </simpara>
 
-   <simpara>
-    Karmaşık sözdizimi ifadeyi sarmalayan kaşlı ayraçlar biçiminde kendini
-    gösterir.
-   </simpara>
-
-   <sect4 xml:id="language.types.string.parsing.simple">
-    <title>Basit Sözdizimi</title>
+   <sect4 xml:id="language.types.string.parsing.basic">
+    <title>Temel Sözdizimi</title>
 
     <simpara>
-     Çözümleyici, bir dolar imine (<literal>$</literal>) rastlandığında,
-     geçerli bir değişken ismi oluşturmak için alabildiği bütün dizecikleri
-     açgözlülükle toplar. Değişken isminin kaşlı ayraçlar arasına alınması
-     ismin sonunun açıkça belirtilmesini sağlar.
+     Bir dolar işareti (<literal>$</literal>) ile karşılaşıldığında, onu izleyen
+     ve değişken adında kullanılabilen karakterler, değişken adı olarak
+     yorumlanacak ve yerlerine ilgili değerler getirilecektir.
     </simpara>
 
-    <informalexample>
+    <example>
+     <title>- Dizgelerde değerlendirme</title>
      <programlisting role="php">
 <![CDATA[
 <?php
-$juice = "apple";
+$meyve = "elma";
 
-echo "He drank some $juice juice.".PHP_EOL;
+echo "Biraz $meyve suyu içti.".PHP_EOL;
 
-// "s" değişken ismi olarak geçerli karakterdir fakat, $juice değişkendir.
-echo "He drank some juice made of $juices.";
-
-// Kaşlı ayraçların içine alınarak değişken isminin bitimi açıkça belirtilmiş
-echo "He drank some juice made of ${juice}s.";
 ?>
 ]]>
      </programlisting>
      &example.outputs;
      <screen>
 <![CDATA[
-He drank some apple juice.
-He drank some juice made of .
-He drank some juice made of apples.
+Biraz elma suyu içti.
 ]]>
      </screen>
-    </informalexample>
+    </example>
 
     <simpara>
-     Bir dizi indisi veya bir nesne özelliği de benzer şekilde
-     çözümlenebilir. Dizi indislerinde indis sonunu, kapayan köşeli ayraç
-     (<literal>]</literal>) belirler. Aynı kural, basit değişkenler olarak
-     nesne özelliklerine de uygulanır.
+     Biçimsel olarak, temel değişken yorumlama sözdiziminin yapısı şu şekildedir:
     </simpara>
+    <informalexample>
+     <programlisting>
+<![CDATA[
+dizge-değişken::
+     değişken-ismi   (konum-veya-özellik)?
+   | ${   ifade   }
 
-    <example><title>- Basit sözdizimi örneği</title>
+konum-veya-özellik::
+     dizge-içinde-konum
+   | dizge-içinde-özellik
+
+dizge-içinde-konum::
+     [   isim   ]
+   | [   değişken-ismi   ]
+   | [   tamsayı-değişmez   ]
+
+dizge-içinde-özellik::
+     ->  isim
+
+değişken-ismi::
+     $   isim
+
+isim::
+     [a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*
+
+]]>
+     </programlisting>
+    </informalexample>
+
+    <warning>
+     <para>
+      <literal>${ ifade }</literal> sözdizimi,
+      <link linkend="language.variables.variable">değişken değişkenler</link> olarak yorumlanabildiğinden PHP 8.2.0 itibariyle önerilmemektedir:
+      <informalexample>
+       <programlisting role="php">
+<![CDATA[
+<?php
+const foo = 'bar';
+$foo = 'foo';
+$bar = 'bar';
+var_dump("${foo}");
+var_dump("${(foo)}");
+?>
+]]>
+       </programlisting>
+       &example.outputs.82;
+       <screen>
+<![CDATA[
+Deprecated: Using ${var} in strings is deprecated, use {$var} instead in file on line 6
+
+Deprecated: Using ${expr} (variable variables) in strings is deprecated, use {${expr}} instead in file on line 9
+string(3) "foo"
+string(3) "bar"
+]]>
+       </screen>
+       &example.outputs;
+       <screen>
+<![CDATA[
+string(3) "foo"
+string(3) "bar"
+]]>
+       </screen>
+      </informalexample>
+      Bunun yerine
+      <link linkend="language.types.string.parsing.advanced">dizgelerde ileri
+      düzey değerlendirme</link> sözdizimi kullanılmalıdır.
+     </para>
+    </warning>
+
+    <note>
+     <simpara>
+      Geçerli bir isim oluşturmak mümkün değilse, dolar işareti dizgede olduğu
+      gibi kalır:
+     </simpara>
+     <informalexample>
+      <programlisting role="php">
+<![CDATA[
+<?php
+echo "Herhangi bir $   değerlendirmesi gerçekleşmedi\n";
+echo "Herhangi bir $\n değerlendirmesi gerçekleşmedi\n";
+echo "Herhangi bir $2  değerlendirmesi gerçekleşmedi\n";
+?>
+]]>
+      </programlisting>
+      &example.outputs;
+      <screen>
+<![CDATA[
+Herhangi bir $   değerlendirmesi gerçekleşmedi
+Herhangi bir $
+ değerlendirmesi gerçekleşmedi
+Herhangi bir $2 değerlendirmesi gerçekleşmedi
+]]>
+      </screen>
+     </informalexample>
+    </note>
+
+    <example>
+     <title>- Bir dizinin veya özelliğin ilk boyutuna ait değeri değerlendirme yoluyla elde etme</title>
      <programlisting role="php">
 <![CDATA[
 <?php
-$juices = array("apple", "orange", "koolaid1" => "purple");
+$juices = array("apple", "orange", "string_key" => "purple");
 
-echo "He drank some $juices[0] juice.".PHP_EOL;
-echo "He drank some $juices[1] juice.".PHP_EOL;
-echo "He drank some $juices[koolaid1] juice.".PHP_EOL;
+echo "He drank some $juices[0] juice.";
+echo PHP_EOL;
+echo "He drank some $juices[1] juice.";
+echo PHP_EOL;
+echo "He drank some $juices[string_key] juice.";
+echo PHP_EOL;
 
-class people {
-    public $john = "John Smith";
-    public $jane = "Jane Smith";
-    public $robert = "Robert Paulsen";
-
-    public $smith = "Smith";
+class A {
+    public $s = "string";
 }
-$people = new people();
 
-echo "$people->john drank some $juices[0] juice.".PHP_EOL;
-echo "$people->john then said hello to $people->jane.".PHP_EOL;
-echo "$people->john's wife greeted $people->robert.".PHP_EOL;
-echo "$people->robert greeted the two $people->smiths."; // Won't work
+$o = new A();
+
+echo "Object value: $o->s.";
 ?>
 ]]>
      </programlisting>
@@ -795,17 +877,23 @@ echo "$people->robert greeted the two $people->smiths."; // Won't work
 He drank some apple juice.
 He drank some orange juice.
 He drank some purple juice.
-John Smith drank some apple juice.
-John Smith then said hello to Jane Smith.
-John Smith's wife greeted Robert Paulsen.
-Robert Paulsen greeted the two .
+Object value: string.
 ]]>
      </screen>
     </example>
 
+    <note>
+     <simpara>
+      Dizi anahtarı tırnak içine alınmamış olmalıdır; bu nedenle, temel sözdizimi
+      kullanıldığında bir sabite anahtar olarak başvurmak mümkün değildir. Yerine
+      <link linkend="language.types.string.parsing.advanced">ileri düzey</link>
+      sözdizimi kullanılabilir.
+     </simpara>
+    </note>
+
     <simpara>
-     PHP 7.1.0 ve sonrasında <emphasis>negatif</emphasis> sayısal indisler
-     desteklenir.
+     PHP 7.1.0 itibariyle, <emphasis>negatif</emphasis> sayısal indisler de
+     desteklenmektedir.
     </simpara>
 
     <example><title>- Negatif sayısal indisler</title>
@@ -813,168 +901,121 @@ Robert Paulsen greeted the two .
 <![CDATA[
 <?php
 $string = 'string';
-echo "The character at index -2 is $string[-2].", PHP_EOL;
+echo "indis -2 konumundaki karakter: $string[-2].", PHP_EOL;
 $string[-3] = 'o';
-echo "Changing the character at index -3 to o gives $string.", PHP_EOL;
+echo "indis -3 konumundaki karakteri o ıle değiştirmenin sonucu: $string.", PHP_EOL;
 ?>
 ]]>
-      </programlisting>
+     </programlisting>
      &example.outputs;
      <screen>
 <![CDATA[
-The character at index -2 is n.
-Changing the character at index -3 to o gives strong.
+indis -2 konumundaki karakter: n.
+indis -3 konumundaki karakteri o ıle değiştirmenin sonucu: strong.
 ]]>
      </screen>
     </example>
 
     <simpara>
-     Bunlardan daha karmaşık herşey için karmaşık sözdizimini kullanmalısınız.
+     Daha karmaşık şeyler için
+     <link linkend="language.types.string.parsing.advanced"></link>
+     sözdizimi kullanılmalıdır.
     </simpara>
    </sect4>
 
-   <sect4 xml:id="language.types.string.parsing.complex">
-    <title>Karmaşık (kaşlı ayraçlı) sözdizimi</title>
+   <sect4 xml:id="language.types.string.parsing.advanced">
+    <title>İleri düzey (kaşlı ayraç) sözdizimi</title>
 
     <simpara>
-     Buna karmaşık denmesinin sebebi sözdiziminin karmaşıklığı değil,
-     karmaşık ifadelerin kullanımını mümkün kılmasıdır.
+     İleri düzey sözdizimi, rastgele erişimcilere sahip
+     <emphasis>değişkenlerin</emphasis> araya yerleştirilmesine olanak tanır.
     </simpara>
 
     <simpara>
-     Herhangi bir sayıl değer, dizi elemanı veya nesne özelliği bir dize
-     içinde bu sözdizimi ile yer alabilir. İfade dize dışındaki gösterimiyle
-     yazılıp <literal>{</literal> ve <literal>}</literal> arasına alınır.
-     <literal>{</literal> öncelenemeyeceğinden bu sözdizimi sadece
-     <literal>$</literal> iminin <literal>{</literal> iminin hemen ardında
-     yer aldığı durumlarda tanınır. <literal>{\$</literal> kullanımı
-     <literal>{$</literal> imlerinin kendilerinin alınmasıyla sonuçlanır.
-     Bazı örnekler:
+     <type>string</type> olarak ifade edilebilen her türlü sayıl değişken, dizi
+     elemanı veya nesne özelliği (<modifier>static</modifier> olsun ya da
+     olmasın), bu sözdizimi aracılığıyla içerilebilir.
+     İfade, dizge dışında nasıl yazılacaksa öyle yazılır ve ardından
+     <literal>{</literal> ile <literal>}</literal> işaretleri arasına alınır.
+     <literal>{</literal> karakteri öncelenerek kullanılamayacağından, bu
+     sözdizimi yalnızca <literal>{</literal> işaretinden hemen sonra
+     <literal>$</literal> geldiğinde tanınır. Doğrudan <literal>{$</literal>
+     karakter dizisini elde etmek için <literal>{\$</literal> kullanılır. Konuyu
+     netleştirmek adına bazı örnekler:
     </simpara>
 
-    <informalexample>
+    <example>
+     <title>- Kaşlı ayraç sözdizimi</title>
      <programlisting role="php">
 <![CDATA[
 <?php
-// Tüm hataları görelim
-error_reporting(E_ALL);
+const DATA_KEY = 'const-key';
+$great = 'fantastic';
+$arr = [
+    '1',
+    '2',
+    '3',
+    [41, 42, 43],
+    'key' => 'İndisli değer',
+    'const-key' => 'Eksi imli anahtar',
+    'foo' => ['foo1', 'foo2', 'foo3']
+];
 
-$şahane = 'harika';
+//Çalışmaz, çıktısı: This is { fantastic}
+echo "This is { $great}" . PHP_EOL;
 
-// Çalışmaz, çıktısı: Bu çok { harika}
-echo "Bu çok { $şahane}";
+// Çalışır, çıktısı: This is fantastic
+echo "This is {$great}" . PHP_EOL;
 
-// Çalışır, çıktısı: Bu çok harika
-echo "Bu çok {$şahane}";
+// Kaşlı ayraçları çıktıda göstermek için:
+echo "This is {{$great}}" . PHP_EOL;
+
+class Square {
+    public $width;
+
+    public function __construct(int $width) { $this->width = $width; }
+}
+
+$square = new Square(5);
 
 // Çalışır
-echo "Bu karenin bir kenarı {$square->width}00 santimetre uzunluktadır.";
+echo "This square is {$square->width}00 centimeters wide." . PHP_EOL;
 
-// Çalışır, tırnaklı anahtarlar sadece kaşlı ayraç sözdizimi kullanılarak çalışır
-echo "Bu çalışır: {$arr['key']}";
+
+// Çalışır, tırnaklı anahtarlar yalnızca kaşlı ayraç sözdizimiyle çalışır
+echo "Bu çalışır: {$arr['key']}" . PHP_EOL;
 
 
 // Çalışır
-echo "Bu çalışır: {$arr[4][3]}";
+echo "Bu çalışır: {$arr[3][2]}" . PHP_EOL;
 
-// $foo[bar] bir dize dışında neden yanlışsa bu da o yüzden yanlıştır.
-// PHP önce foo adında bir sabit arar, bulamazsa hata oluşur.
-// Sabit bulunursa, değeri (foo'nun kendisi değil) dizi indisinde kullanılır.
-echo "Bu yanlış: {$arr[foo][3]}";
+echo "Bu çalışır: {$arr[DATA_KEY]}" . PHP_EOL;
 
-// Çalışır. Çok boyutlu dizileri dizelerin içinde kullanılırken,
-// dizileri daima kaşlı ayraçlar arasına alın.
-echo "Bu çalışır: {$arr['foo'][3]}";
+// Çok boyutlu dizileri kullanırken dizge içinde
+// dizileri sarmalamak için daima kaşlı ayraç kullan
+echo "Bu çalışır: {$arr['foo'][2]}" . PHP_EOL;
 
-// Çalışır.
-echo "Bu çalışır: " . $arr['foo'][3];
+echo "Bu çalışır: {$obj->values[3]->name}" . PHP_EOL;
 
-echo "Bu da çalışır: {$obj->values[3]->name}";
+echo "Bu çalışır: {$obj->$staticProp}" . PHP_EOL;
 
-echo "$name adlı değişkenin değeri: {${$name}}";
+// Çalışmaz, çıktısı: C:\directory\{fantastic}.txt
+echo "C:\directory\{$great}.txt" . PHP_EOL;
 
-echo "Adı getName() işlevinin dönüş değeri olan değişkenin değeri: {${getName()}}";
-
-echo "Adı \$object->getName() yönteminin dönüş değeri olan değişkenin değeri: {${$object->getName()}}";
-
-// Çalışmaz, çıktısı: This is the return value of getName(): {getName()}
-echo "This is the return value of getName(): {getName()}";
-
-// Çalışmaz, çıktısı: C:\folder\{harika}.txt
-echo "C:\folder\{$şahane}.txt"
-// Çalışır, çıktısı: C:\folder\harika.txt
-echo "C:\\folder\\{$şahane}.txt"
+// Çalışır, çıktısı: C:\directory\fantastic.txt
+echo "C:\\directory\\{$great}.txt" . PHP_EOL;
 ?>
 ]]>
      </programlisting>
-    </informalexample>
-
-    <para>
-     Bu sözdizimini kullanan dizeler içindeki değişkenler üzerinden de sınıf
-     özelliklerine erişmek mümkündür.
-    </para>
-
-   <informalexample>
-    <programlisting role="php">
-<![CDATA[
-<?php
-class foo {
-    var $bar = 'I am bar.';
-}
-
-$foo = new foo();
-$bar = 'bar';
-$baz = array('foo', 'bar', 'baz', 'quux');
-echo "{$foo->$bar}\n";
-echo "{$foo->{$baz[1]}}\n";
-?>
-]]>
-    </programlisting>
-   &example.outputs;
-   <screen>
-<![CDATA[
- I am bar.
- I am bar.
-]]>
-   </screen>
-   </informalexample>
+    </example>
 
     <note>
-     <para>
-      <literal>{$}</literal> içindeki işlev ve yöntem çağrılarından,
-      statik sınıf değişkenlerinden ve sınıf sabitlerinden erişilen değer,
-      dizenin tanımlandığı etki alanındaki bir değişkenin ismi olarak
-      yorumlanır. Kaşlı ayraçların tek başına kullanımı
-      (<literal>{}</literal>), statik sınıf değişkenlerinin veya sınıf
-      sabitlerinin değerlerine veya işlev ve yöntemlerin dönüş değerlerine
-      erişim için kullanılmaz.
-     </para>
+     <simpara>
+      Bu sözdizimi keyfi ifadelere izin verdiğinden ileri düzey sözdizimi içinde
+      <link linkend="language.variables.variable">değişken değişkenleri</link>
+      kullanmak mümkündür.
+     </simpara>
     </note>
-    <informalexample>
-     <programlisting role="php">
-<![CDATA[
-<?php
-// Tüm hatalar gösterilsin.
-error_reporting(E_ALL);
-
-class beers {
-    const softdrink = 'rootbeer';
-    public static $ale = 'ipa';
-}
-
-$rootbeer = 'A & W';
-$ipa = 'Alexander Keith\'s';
-
-// Bu çalışır; çıktısı: I'd like an A & W
-echo "I'd like an {${beers::softdrink}}\n";
-
-// Bu da çalışır; çıktısı: I'd like an Alexander Keith's
-echo "I'd like an {${beers::$ale}}\n";
-?>
-]]>
-     </programlisting>
-    </informalexample>
-
    </sect4>
   </sect3>
 
@@ -982,158 +1023,205 @@ echo "I'd like an {${beers::$ale}}\n";
    <title>Dizge erişimi ve karaktere göre değişiklik</title>
 
    <para>
-    Dizgelerin içindeki karakterlere, dizilerin köşeli ayraçları arasında
-    karakterin dizinin başlangıcından itibaren (ilk karakterin indisi sıfır
-    olmak üzere) kaçıncı karakter olduğu belirtilerek ($dize[42] gibi)
-    erişilebilir veya o karakterde değişiklik yapılabilir. Dizgeler bu
-    nedenle bir karakter dizisi olarak düşünülür. 1 karakterden fazlasını elde
-    etmek veya yer değiştirmek isterseniz  <function>substr</function> ve
-    <function>substr_replace</function> işlevlerini kullanabilirsiniz.
+    Bir dizge içindeki karakterlere, dizge değişkeninin ardından köşeli ayraçlar
+    (<type>array</type> söz diziminde olduğu gibi) kullanılarak ve istenen
+    karakterin sıfır tabanlı konumu (indisi) belirtilerek erişilebilir veya bu
+    karakterler değiştirilebilir; örneğin: <varname>$str[42]</varname>. Bu
+    bağlamda, bir dizge ifadesi karakterlerden oluşan bir dizi olarak
+    düşünülebilir. Birden fazla karakterin ayıklanması veya değiştirilmesi
+    istendiğinde ise <function>substr</function> ve
+    <function>substr_replace</function> işlevleri kullanılabilir.
    </para>
 
    <note>
     <simpara>
-     PHP 7.1.0 ve sonrasında, negatif dize başlangıçları da desteklenmektedir.
-     Öncesinde, bunların okunması boş bir dizeyle ve <constant>E_NOTICE</constant>
-     çıktılanmasıyla, yazılması ise dizenin olduğu gibi bırakılması ve
-     <constant>E_WARNING</constant> çıktılanması ile sonuçlanırdı.
+     PHP 7.1.0 ve sonrasında, negatif dizge başlangıçları da desteklenmektedir.
+     Bunlar, karakter dizisinin sonundan itibaren olan uzaklığı belirtir.
+     Öncesinde, bunların okunması boş bir dizgeyle ve
+     <constant>E_NOTICE</constant> çıktılanmasıyla, yazılması ise dizgenin olduğu
+     gibi bırakılması ve <constant>E_WARNING</constant> çıktılanması ile
+     sonuçlanırdı.
     </simpara>
    </note>
 
    <note>
     <simpara>
      PHP 8.0.0 öncesinde, dizge karakterlerine ayrıca
-     <varname>$str{42}</varname> biçeminde kaşlı ayraçlar kullanılarak da
+     <varname>$str{42}</varname> biçiminde kaşlı ayraçlar kullanılarak da
      erişilebiliyordu. Bu tür kaşlı ayraç kullanımı PHP 7.4.0 itibariyle
-     önerilmemekte olup PHP 8.0.0 ve sonrasında desteklenmemektedir.
+     önerilmemekte olup PHP 8.0.0 itibariyle desteklenmemektedir.
     </simpara>
    </note>
 
    <warning>
     <simpara>
-     Karakter indisi olarak dizenin uzunluğundan büyük bir değer belirtmek,
-     dizenin sonuna boşlukların eklenmesine sebep olur. Tamsayı olmayan
+     Karakter indisi olarak dizgenin uzunluğundan büyük bir değer belirtmek,
+     dizgenin sonuna boşlukların eklenmesine sebep olur. Tamsayı olmayan
      indis değerleri tamsayıya dönüştürülür. Kuraldışı indis belirtimi
      <constant>E_WARNING</constant>'e sebep olur.
-     Atanmış bir dizenin sadece ilk karakteri kullanılır.
-     PHP 7.1.0 ve sonrasında, boş dize ataması ölümcül hata ile sonuçlanır.
+     Atanmış bir dizgenin sadece ilk karakteri kullanılır.
+     PHP 7.1.0 ve sonrasında, boş dizge ataması ölümcül hata ile sonuçlanır.
      Evvelce, bir NULL bayt atanırdı.
     </simpara>
    </warning>
 
    <warning>
     <simpara>
-     Dahili olarak, PHP dizeleri bayt dizileridir. Sonuç olarak, dizi ayraçları
-     kullanarak bir dizeye erişmek ve değişklik yapmak, çok baytlı gösterimde
-     güvenli değildir. Bu işlem dizelere sadece ASCII gibi tek baytlık
+     Dahili olarak, PHP dizgeleri bayt dizileridir. Sonuç olarak, dizi ayraçları
+     kullanarak bir dizgeye erişmek ve değişiklik yapmak, çok baytlı gösterimde
+     güvenli değildir. Bu işlem dizgelere sadece ISO-8859-9 gibi tek baytlık
      kodlamalarda yapılmalıdır.
     </simpara>
    </warning>
 
    <note>
     <simpara>
-     PHP 7.1.0 ve sonrasında, boş dize üzerinde boş indis işleci kullanımı
-     ölümcül hataya yol açar. Evvelce, boş dize sessizce bir diziye
+     PHP 7.1.0 ve sonrasında, boş dizge üzerinde boş indis işleci kullanımı
+     ölümcül hataya yol açar. Evvelce, boş dizge sessizce bir diziye
      dönüştürülürdü.
     </simpara>
    </note>
 
    <example>
-    <title>- Bazı dize örnekleri</title>
+    <title>- Bazı dizge örnekleri</title>
     <programlisting role="php">
 <![CDATA[
 <?php
 // Dizgenin ilk karakterini alalım
 $str = 'This is a test.';
 $first = $str[0];
+var_dump($first);
 
 // Dizgenin üçüncü karakterini alalım
 $third = $str[2];
+var_dump($third);
 
 // Dizgenin son karakterini alalım
 $str = 'This is still a test.';
 $last = $str[strlen($str)-1];
+var_dump($last);
 
 // Dizgenin son karakterini değiştirelim
 $str = 'Look at the sea';
 $str[strlen($str)-1] = 'e';
-
+var_dump($str);
 ?>
 ]]>
     </programlisting>
    </example>
 
    <para>
-    Dizi başlangıçları ya tamsayı ya da tamsayı benzeri dize olmalıdır,
-    aksi takdirde bir uyarı yavrulanır.
+    Dizge başlangıçları ya tam sayı ya da tam sayı benzeri dizgeler olmalıdır.
+    PHP 8.0.0 itibariyle, başka türdeki dizgeler bir
+    <exceptionname>TypeError</exceptionname> hatasına yol açmaktadır; ancak bir
+    tam sayı ile başlayıp ardından başka karakterler gelen dizgeler istisnadır;
+    bu durumda bir <constant>E_WARNING</constant> uyarısı verilir ve söz konusu
+    dizge, başındaki tam sayı değerine göre yorumlanır. PHP 8.0.0 öncesinde ise
+    herhangi bir <exceptionname>TypeError</exceptionname> hatası oluşmazdı; bunun
+    yerine geçersiz başlangıç kullanımı durumunda <constant>E_WARNING</constant>
+    uyarısı verilirdi.
    </para>
 
    <example>
-    <title>- Geçersiz dize başlangıçları örneği</title>
+    <title>- Geçersiz dizge başlangıçları örneği</title>
     <programlisting role="php">
 <![CDATA[
 <?php
 $str = 'abc';
 
-var_dump($str['1']);
-var_dump(isset($str['1']));
+$keys = [ '1', '1.0', 'x', '1x' ];
 
-var_dump($str['1.0']);
-var_dump(isset($str['1.0']));
+foreach ($keys as $keyToTry) {
+    var_dump(isset($str[$keyToTry]));
 
-var_dump($str['x']);
-var_dump(isset($str['x']));
+    try {
+        var_dump($str[$keyToTry]);
+    } catch (TypeError $e) {
+        echo $e->getMessage(), PHP_EOL;
+    }
 
-var_dump($str['1x']);
-var_dump(isset($str['1x']));
+    echo PHP_EOL;
+}
 ?>
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.8;
     <screen>
 <![CDATA[
-string(1) "b"
 bool(true)
-
-Warning: Illegal string offset '1.0' in /tmp/t.php on line 7
 string(1) "b"
+
+bool(false)
+Cannot access offset of type string on string
+
+bool(false)
+Cannot access offset of type string on string
+
 bool(false)
 
-Warning: Illegal string offset 'x' in /tmp/t.php on line 9
+Warning: Illegal string offset "1x" in example.php on line 10
+string(1) "b"
+]]>
+    </screen>
+    &example.outputs.7;
+    <screen>
+<![CDATA[
+bool(true)
+string(1) "b"
+
+bool(false)
+
+Warning: Illegal string offset '1.0' in example.php on line 10
+string(1) "b"
+
+bool(false)
+
+Warning: Illegal string offset 'x' in example.php on line 10
 string(1) "a"
+
 bool(false)
+
+Notice: A non well formed numeric value encountered in example.php on line 10
 string(1) "b"
-bool(false)
 ]]>
     </screen>
    </example>
 
    <note>
     <para>
-     Dize değişmezleri içindeki karakterlere <literal>[]</literal> veya
+     Diziler veya uygun arayüzleri gerçekleyen nesneler haricindeki diğer türlere
+     ait değişkenlere <literal>[]</literal> veya <literal>{}</literal>
+     kullanılarak erişildiğinde, herhangi bir uyarı verilmeksizin &null; değeri
+     döndürülür.
+    </para>
+   </note>
+
+   <note>
+    <para>
+     Dizge içindeki karakterlere <literal>[]</literal> veya
      <literal>{}</literal> kullanılarak erişilebilir.
     </para>
    </note>
 
    <note>
     <para>
-     <literal>{}</literal> sözdizimini kullanarak dize değişmezleri içindeki
+     <literal>{}</literal> sözdizimini kullanarak dizge içindeki
      karakterlere erişim PHP 7.4'te kullanımdan kaldırılmıştır. PHP 8.0'da
      ise tamemen kaldırılmıştır.
     </para>
    </note>
   </sect3>
- </sect2><!-- end syntax -->
+ </sect2>
 
  <sect2 xml:id="language.types.string.useful-funcs">
   <title>Kullanışlı işlevler ve işleçler</title>
 
   <para>
    Dizgeler '.' (nokta) işleci kullanılarak ardarda eklenebilir. '+'
-   (toplama) işlecinin bu amaçla kullanımının yararsız oluşuna dikkat ediniz.
-   Daha ayrıntılı bilgi edinmek için <link
-   linkend="language.operators.string">Dizge İşleçleri</link> belgesine
-   bakınız.
+   (toplama) işlecinin bu amaçla kullanımının yararsız oluşuna dikkat
+   edilmelidir. Daha ayrıntılı bilgi için
+   <link linkend="language.operators.string">Dizge İşleçleri</link> belgesine
+   bakılabilir.
   </para>
 
   <para>
@@ -1141,21 +1229,22 @@ bool(false)
   </para>
 
   <simpara>
-   Genel işlevler için <link linkend="ref.strings">Dize İşlevleri</link>ne,
-   ileri düzey bul ve değiştir işlevselliği için <link
-   linkend="ref.pcre">Perl uyumlu düzenli ifade işlevleri</link>ne bakınız.
+   Genel işlevler için <link linkend="ref.strings">Dizge İşlevleri</link>ne,
+   ileri düzey bul ve değiştir işlevselliği için
+   <link linkend="ref.pcre">Perl uyumlu düzenli ifade işlevleri</link>ne
+   bakılabilir.
   </simpara>
 
   <simpara>
-   Ayrıca, <link linkend="ref.url">URL dizeleri için işlevler</link> ve
-   dizeleri şifrelemek veya şifrelerini çözmek için
+   Ayrıca, <link linkend="ref.url">URL dizgeleri için işlevler</link> ve
+   dizgeleri şifrelemek veya şifrelerini çözmek için
    <link linkend="ref.sodium">Sodium</link> ve
    <link linkend="ref.hash">Hash</link> işlevleri vardır.
   </simpara>
 
   <simpara>
    Son olarak, <link linkend="ref.ctype">karakter türü işlevleri</link>ne de
-   bakabilirsiniz.
+   bakılabilir.
   </simpara>
  </sect2>
 
@@ -1163,29 +1252,29 @@ bool(false)
   <title>Dizgeye dönüşüm</title>
 
   <para>
-   Bir değer bir dizeye <literal>(string)</literal> tür çarpıtması veya
-   <function>strval</function> işleviyle dönüştürülür. Bir dizenin gerekli
-   olduğu ifade bağlamlarında dizeye dönüşüm otomatik olarak gerçekleşir.
+   Bir değer bir dizgeye <literal>(string)</literal> tür çarpıtması veya
+   <function>strval</function> işleviyle dönüştürülür. Bir dizgenin gerekli
+   olduğu ifade bağlamlarında dizgeye dönüşüm otomatik olarak gerçekleşir.
    Bu genellikle, <function>echo</function> veya <function>print</function>
-   işlevleri kullanılırken veya bir değişken bir dize ile karşılaştırılırken
+   işlevleri kullanılırken veya bir değişken bir dizge ile karşılaştırılırken
    gerçekleşir. Aşağıdakilere, <link linkend="language.types">Türler</link>
    ve <link linkend="language.types.type-juggling">Tür Dönüşümü</link>
    bölümlerinde daha ayrıntılı değinilmiştir. Ayrıca,
-   <function>settype</function> işlevine de bakabilirsiniz.
+   <function>settype</function> işlevine de bakılabilir.
   </para>
 
   <para>
     <type>bool</type> türündeki &true; değeri <type>string</type>
     türündeki <literal>"1"</literal> değerine dönüştürülür.
     <type>bool</type> türündeki &false; değeri <type>string</type>
-    türündeki <literal>""</literal> değerine (boş dizeye) dönüştürülür. Bu
+    türündeki <literal>""</literal> değerine (boş dizgeye) dönüştürülür. Bu
     şekilde, <type>bool</type> ve <type>string</type> değerler arasında
     her iki yönde de dönüşüm yapılabilmektedir.
   </para>
 
   <para>
    <type>integer</type> veya <type>float</type> türünde bir değerin
-   <type>string</type> türüne dönüşümü sayının dizesel gösterimiyle (üstel
+   <type>string</type> türüne dönüşümü sayının dizgesel gösterimiyle (üstel
    gösterim dahil) sonuçlanır. Kayan noktalı sayılar üstel gösterim
    kullanılarak dönüştürülebilir (<literal>4.1E+6</literal> gibi).
   </para>
@@ -1200,12 +1289,12 @@ bool(false)
   </note>
 
   <para>
-   Diziler daima <literal>"Array"</literal> dizesine dönüştürülür; bundan
+   Diziler daima <literal>"Array"</literal> dizgesine dönüştürülür; bundan
    dolayı <function>echo</function> ve <function>print</function> bir dizinin
    içeriğini kendiliklerinden gösteremezler. Tek bir dizi elemanını
    görüntüleyebilmek için <literal>echo $arr['foo']</literal> gibi bir oluşum
-   kullanınız. İçeriğin tamamının görüntülenebilmesiyle ilgili ipuçları için
-   aşağıya bakınız.
+   kullanılabilir. İçeriğin tamamının görüntülenebilmesiyle ilgili ipuçları
+   aşağıda bulunabilir.
   </para>
 
   <para>
@@ -1216,30 +1305,30 @@ bool(false)
 
   <para>
    <type>resource</type> türler daima <literal>"Resource id #1"</literal>
-   benzeri bir dizeye dönüştürülürler; buradaki <literal>1</literal>,
+   benzeri bir dizgeye dönüştürülürler; buradaki <literal>1</literal>,
    özkaynağa PHP tarafından çalışma anında atanan eşsiz bir sayıdır.
-   Bu dizenin tam yapısı değişikliğe konu olduğundan güvenilmemelidir ve değişime
-   tabi tutulmalıdır. Çalıştırılan bir betiğin (bir sayfa isteği veya CLI işlemi)
-   ömrü boyunca, belirli bir özkaynak için daima benzersiz olacak ve yeniden
-   kullanılabilir olmayacaktır. Özkaynağın türünü
-   öğrenmek için <function>get_resource_type</function> işlevini kullanınız.
+   Bu dizgenin tam yapısı değişikliğe konu olduğundan güvenilmemelidir ve
+   değişime tabi tutulmalıdır. Çalıştırılan bir betiğin (bir sayfa isteği veya
+   CLI işlemi) ömrü boyunca, belirli bir özkaynak için daima benzersiz olacak ve
+   yeniden kullanılabilir olmayacaktır. Özkaynağın türünü
+   öğrenmek için <function>get_resource_type</function> işlevi kullanlır.
   </para>
 
   <para>
-   &null; daima boş bir dizeye dönüştürülür.
+   &null; daima boş bir dizgeye dönüştürülür.
   </para>
 
   <para>
    Yukarıda bahsedildiği gibi, bir diziyi, nesneyi veya özkaynağı doğrudan
    dönüştürmek, bunların değerleri hakkında işe yarar hiçbir bilgi sağlamaz.
-   Bu tür içerikleri daha verimli şekilde incelemek isterseniz
-   <function>print_r</function> ve <function>var_dump</function> işlevlerine
-   bakınız.
+   Bu tür içerikleri daha verimli şekilde incelemek için
+   <function>print_r</function> ve <function>var_dump</function> işlevleri
+   kullanılabilir.
   </para>
 
   <para>
-   Çoğu PHP değeri kalıcı olarak saklamak amacıyla dizelere
-   dönüştürülebilir. Bu yönteme dizeleştirme adı verilir ve
+   Çoğu PHP değeri kalıcı olarak saklamak amacıyla dizgelere
+   dönüştürülebilir. Bu yönteme dizgeleştirme adı verilir ve
    <function>serialize</function> işlevi tarafından gerçekleştirilir.
   </para>
  </sect2>
@@ -1248,33 +1337,33 @@ bool(false)
   <title>String Türü ve Ayrıntılar</title>
 
   <para>
-   PHP'de <type>string</type> türü bir bayt dizisi ve tampon uzumlığunu
+   PHP'de <type>string</type> türü bir bayt dizisi ve tampon uzunluğunu
    belirten bir tamsayı olarak gerçeklenmiştir. Bu baytların nasıl
    karakterlere dönüştüğü hakkında bir bilgiye sahip değildir, bu görev
-   yazılımcıya bırakılmıştır. Bir dizeyi oluşturan değerlerle ilgili bir
+   yazılımcıya bırakılmıştır. Bir dizgeyi oluşturan değerlerle ilgili bir
    sınırlama yoktur. Özellikle <literal>0</literal> değerli baytlara (NUL
-   baytlar) dizenin her yerinde izin verilir. (Bununla birlikte, bu kılavuzda
-   "ikil olarak güvenli" olmadığı belirtilen bir kaç işlev, dizeleri, NULL
+   baytlar) dizgenin her yerinde izin verilir. (Bununla birlikte, bu kılavuzda
+   "ikil olarak güvenli" olmadığı belirtilen bir kaç işlev, dizgeleri, NULL
    baytından sonra verileri yok sayan kitaplıklara dağıtabilir.)
   </para>
   <para>
    <type>string</type> türünün bu doğası, PHP'de neden ayrı bir bayt türünün
-   olmadığını açıklar; bu rolü dizeler üstlenir. Örneğin metin veri
-   döndürmeyen işlevler, ham veriyi bir ağ soketinden okuyup yine de dize
+   olmadığını açıklar; bu rolü dizgeler üstlenir. Örneğin metin veri
+   döndürmeyen işlevler, ham veriyi bir ağ soketinden okuyup yine de dizge
    döndürecektir.
   </para>
   <para>
-   PHP dizelere belli bir karakter kodlaması dayatmaz, dizelerin nasıl
+   PHP dizgelere belli bir karakter kodlaması dayatmaz, dizgelerin nasıl
    baytlara dönüştüğü merak edilebilir. Örneğin, <literal>"Ã¡"</literal>
-   dizesi <literal>"\xE1"</literal> (ISO-8859-1),
+   dizgesi <literal>"\xE1"</literal> (ISO-8859-1),
    <literal>"\xC3\xA1"</literal> (UTF-8, C form),
    <literal>"\x61\xCC\x81"</literal> (UTF-8, D form) olarak mı yoksa olası
    başka bir gösterime göre mi kodlanacak? Bunun yanıtı, betiğin karakter
    kodlaması neyse ona göre karakterler kodlanır, olacaktır. Bu bakımdan,
-   betik örneğin ISO-8859-1'de yazılmışsa dize de ISO-8859-1'de kodlanacaktır.
+   betik örneğin ISO-8859-1'de yazılmışsa dizge de ISO-8859-1'de kodlanacaktır.
    Ancak, Zend Çokbaytlılık etkinse bu uygulanmaz; bu durumda betik keyfi bir
    kodlamada (açıkça belirtilmiş veya algılanmış olabilir) yazılabilir ve
-   ardından belli bir dahili kodlamaya (dizeler için kullanılacak kodlama)
+   ardından belli bir dahili kodlamaya (dizgeler için kullanılacak kodlama)
    dönüştürülebilir. Betiğin kodlanmasında (veya dahili kodlamada, Zend
    Çokbaytlılık etkin olmalıdır) bazı kısıtlamalar olduğunu unutmayın.
    Bu hemen hemen her zaman, bu kodlamanın UTF-8 veya ISO-8859-1 gibi
@@ -1284,17 +1373,17 @@ bool(false)
   </para>
   <para>
    Şüphesiz, kullanışlı olmak noktasında, metinler üzerinde çalışan işlevler
-   dizenin nasıl kodlanacağına ilşkin bazı varsayımlarda bulunabilir.
+   dizgenin nasıl kodlanacağına ilşkin bazı varsayımlarda bulunabilir.
    Ne yazık ki, işlevler arasında bu konuda çok farklı varsayımlar mevcuttur:
   </para>
   <itemizedlist>
    <listitem>
     <simpara>
-     Bazı işlevler dizenin tek baytlı bir kodlamayla kodlanacağını varsayar,
+     Bazı işlevler dizgenin tek baytlı bir kodlamayla kodlanacağını varsayar,
      fakat bu baytları belli karakterlere yorumlama gereği duymazlar.
      <function>substr</function>, <function>strpos</function>,
-     <function>strlen</function> ve <function>strcmp</function> işlevleri bu
-     durumdadır. Bu işlevlerin bellek tamponlarında, yani baytlar ve bayt
+     <function>strlen</function> ve <function>strcmp</function> işlevleri
+     böyledir. Bu işlevlerin bellek tamponlarında, yani baytlar ve bayt
      adresleriyle çalıştıkları için böyle oldukları düşünülebilir.
     </simpara>
    </listitem>
@@ -1314,7 +1403,7 @@ bool(false)
    </listitem>
    <listitem>
     <simpara>
-     Son grup, dizenin belli bir kodlamayı, normal olarak UTF-8 kullandığını
+     Son grup, dizgenin belli bir kodlamayı, normal olarak UTF-8 kullandığını
      varsayar.  <link linkend="book.intl">intl</link> ve
      <link linkend="book.pcre">PCRE</link> eklentilerindeki işlevlerin çoğu
      böyledir (PCRE eklentilerindeki işlevlerde sadece  <literal>u</literal>

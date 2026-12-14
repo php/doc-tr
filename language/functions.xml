@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: 74976cdb263ef841c5fc2c3f91ca7e284adce552 Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 45a37011a23b2403c15f0e18cdda65e35de6af34 Maintainer: nilgun Status: wip -->
 <!-- CREDITS: tpug, sezer -->
  <chapter xml:id="language.functions" xmlns="http://docbook.org/ns/docbook">
   <title>İşlevler</title>
@@ -7,12 +7,16 @@
   <sect1 xml:id="functions.user-defined">
    <title>Kullanıcı tanımlı işlevler</title>
    <para>
-    Bir işlev, şöyle bir söz dizimi kullanılarak tanımlanabilir:
+    Bir işlev; <literal>function</literal> anahtar sözcüğü, bir isim, yaylı
+    ayraçlar içine alınmış ve virgüllerle (<literal>,</literal>) birbirinden
+    ayrılmış bağımsız değişkenler ve ardından süslü ayraçlar içine alınmış işlev
+    gövdesi kullanılarak tanımlanır (bazı durumlarda bağımsız değişkenler
+    olmayabilir);
+    örnek:
    </para>
-   <para>
     <example>
-     <title>- İşlev kullanımını gösteren sözde kod</title>
-     <programlisting role="php">
+     <title>- <literal>foo</literal> adında yeni bir işlevin bildirimi </title>
+     <programlisting role="php" annotations="non-interactive">
 <![CDATA[
 <?php
 function foo($arg_1, $arg_2, /* ..., */ $arg_n)
@@ -22,13 +26,27 @@ function foo($arg_1, $arg_2, /* ..., */ $arg_n)
 }
 ?>
 ]]>
-     </programlisting>
-    </example>
-   </para>
+    </programlisting>
+   </example>
+   <note>
+    <para>
+     PHP 8.0.0 itibariyle, bağımsız değişkenler bir virgülle
+     bitirilebiliyor:
+     <informalexample>
+      <programlisting role="php" annotations="non-interactive">
+<![CDATA[
+<?php
+function foo($arg_1, $arg_2,) { }
+]]>
+      </programlisting>
+     </informalexample>
+    </para>
+   </note>
 
    <simpara>
-    Bir işlevin içerisinde geçerli her tür PHP kodu kullanılabilir, buna
-    başka işlevler ve <link linkend="language.oop5.basic.class">sınıf</link>
+    Bir işlev gövdesinin içerisinde geçerli her tür PHP kodu kullanılabilir,
+    buna başka işlevler ve
+    <link linkend="language.oop5.basic.class">sınıf</link>
     tanımları da dahildir.
    </simpara>
    <para>
@@ -38,6 +56,7 @@ function foo($arg_1, $arg_2, /* ..., */ $arg_n)
     şu şekilde ifade edebiliriz:
    <code>^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$</code>.
    </para>
+   &tip.userlandnaming;
    <simpara>
     İşlevlerin çağrılmadan önce tanımlanmaları, aşağıdaki iki örnekte
     görüldüğü gibi koşullu olarak tanımlandıkları durumlar haricinde
@@ -48,10 +67,9 @@ function foo($arg_1, $arg_2, /* ..., */ $arg_n)
     tanımlandıysa, bu işlev tanımının işlev çağrılmadan
     <emphasis>önce</emphasis> yapılması gerekmektedir.
    </para>
-   <para>
-    <example>
-     <title>- Koşula bağlı işlevler</title>
-     <programlisting role="php">
+   <example>
+    <title>- Koşula bağlı işlevler</title>
+    <programlisting role="php">
 <![CDATA[
 <?php
 
@@ -59,6 +77,11 @@ $makefoo = true;
 
 /* Henüz varolmadığı için foo() buradan çağrılamaz,
    ancak bar() çağrılabilir */
+if (function_exists('foo')) {
+    foo();
+} else {
+    echo "foo işlevi yok (henüz).\n";
+}
 
 bar();
 
@@ -69,8 +92,8 @@ if ($makefoo) {
   }
 }
 
-/* $makefoo doğru olduğundan
-   artık foo() çağrılabilir */
+/* $makefoo artık true olduğundan
+   foo() çağrılabilir */
 
 if ($makefoo) foo();
 
@@ -81,13 +104,11 @@ function bar()
 
 ?>
 ]]>
-     </programlisting>
-    </example>
-   </para>
-   <para>
-    <example>
-     <title>- İşlev içinde işlev</title>
-     <programlisting role="php">
+    </programlisting>
+   </example>
+   <example>
+    <title>- İşlev içinde işlev</title>
+    <programlisting role="php">
 <![CDATA[
 <?php
 function foo()
@@ -100,6 +121,9 @@ function foo()
 
 /* Henüz varolmadığı için
    bar() çağrılamaz. */
+if (function_exists('bar')) {
+    bar();
+}
 
 foo();
 
@@ -111,12 +135,11 @@ bar();
 
 ?>
 ]]>
-     </programlisting>
-    </example>
-   </para>
+    </programlisting>
+   </example>
    <para>
     PHP'de tüm işlevler ve sınıflar betik genelinde geçerlidir - bir işlevin
-    içinden tanımlanmış olsalar bile işlevin dışından çağrılabilirler.
+    içinden tanımlanmış bile olsa işlevin dışından çağrılabilir.
    </para>
    <simpara>
     PHP işlevlerin farklı bağımsız değişkenli yeni tanımlarının yapılmasını
@@ -131,7 +154,7 @@ bar();
     </simpara>
    </note>
    <simpara>
-    <link linkend="functions.variable-arg-list">Bağımsız değişken sayısı değişken
+    <link linkend="functions.variable-arg-list">Bağımsız değişken sayısı değişen
     işlevler</link> desteklendiği gibi işlevlerde <link
     linkend="functions.arguments.default">öntanımlı bağımsız değişken</link>
     kullanımı da desteklenmektedir. Daha ayrıntılı bilgi edinmek için
@@ -154,6 +177,8 @@ function recursion($a)
     }
 }
 ?>
+
+recursion(17);
 ]]>
      </programlisting>
     </example>
@@ -161,7 +186,7 @@ function recursion($a)
      <simpara>
       Kendini çağıran işlev ve yöntemler bunu 100-200 kere yaparsa yığıt
       taşabilir ve çalışan betiğin durdurulmasına sebep olabilir. Özellikle,
-      kendini çağırma sayısı sonsuza giderse bu bir programlama hatası
+      kendini çağırma sayısı sonsuza giderse bu bir yazılımlama hatası
       sayılır.
      </simpara>
     </note>
@@ -170,12 +195,15 @@ function recursion($a)
   </sect1>
 
   <sect1 xml:id="functions.arguments">
-   <title>İşlev bağımsız değişkenleri</title>
+   <title>İşlev bağımsız değişkenleri ve ifadeler</title>
 
    <simpara>
-    Bir işleve veri, virgül ayraçlı ifadelerden oluşan bir bağımsız değişken listesi
-    ile aktarılır. İşlev çalıştırılmadan önce bağımsız değişkenler soldan sağa doğru
-    değerlendirilir (<emphasis>hevesli</emphasis> değerlendirme).
+    İşlev bağımsız değişkenleri işlevin adıyla başlayan satırda kullanılınca
+    bildirilmiş olur. Bir işleve veri, virgül ayraçlı ifadelerden oluşan bir
+    bağımsız değişken listesi ile aktarılır. İşlev çalıştırılmadan önce
+    bağımsız değişkenler soldan sağa doğru değerlendirilir ve sonuç işlevin
+    bağımsız değişkenlerine atanır (<emphasis>hevesli</emphasis>
+    değerlendirme).
    </simpara>
    <para>
     PHP, bağımsız değişkenlerin değerleriyle aktarılmalarını (öntanımlı), <link
@@ -184,33 +212,37 @@ function recursion($a)
     kullanımı</link>nı destekler.
     <link linkend="functions.variable-arg-list">Bağımsız değişken sayısı değişken
     işlevler</link> ve <link linkend="functions.named-arguments">İsimli
-    bağımsız değişkenler</link> de desteklenmektedir.
+    değerler</link> de desteklenmektedir.
    </para>
-   <para>
-    <example>
-     <title>- İşlevlere dizi aktarımı</title>
-     <programlisting role="php">
+   <note>
+    <para>
+     PHP 7.3.0 itibariyle, işlev çağrılarında, bağımsız değişken
+     listesinin ardında bir virgül bulunması mümkündür:
+     <informalexample>
+      <programlisting role="php" annotations="non-interactive">
 <![CDATA[
 <?php
-function dizi_kabul_eder($girdi)
-{
-    echo "$girdi[0] + $girdi[1] = ", $girdi[0]+$girdi[1];
-}
+$v = foo(
+    $arg_1,
+    $arg_2,
+);
 ?>
 ]]>
-     </programlisting>
-    </example>
-   </para>
+      </programlisting>
+     </informalexample>
+    </para>
+   </note>
+
    <para>
-    PHP 8.0.0'dan itibaren, işlev bağımsız değişkenlerinin sonunda göz ardı edilecek
-    bir virgül bulunabilir. Bu, özellikle bağımsız değişken listesinin uzun olduğu
-    veya uzun isimler içerdiği durumlarda, bağımsız değişkenleri alt alta sıralamayı
-    kolaylaştırır.
+    PHP 8.0.0'dan itibaren, işlev bağımsız değişkenlerinin sonunda göz ardı
+    edilecek bir virgül bulunabilir. Bu, özellikle bağımsız değişken
+    listesinin uzun olduğu veya uzun isimler içerdiği durumlarda, bağımsız
+    değişkenleri alt alta sıralamayı kolaylaştırır.
    </para>
    <para>
    <example>
     <title>- Virgül ile sonlanan işlev bağımsız değişkenleri örneği</title>
-    <programlisting role="php">
+    <programlisting role="php" annotations="non-interactive">
 <![CDATA[
 <?php
 function takes_many_args(
@@ -218,7 +250,7 @@ function takes_many_args(
     $second_arg,
     $a_very_long_argument_name,
     $arg_with_default = 5,
-    $again = 'a default string', // 8.0.0 öncesinde bu virgüle izin verilmezdi.
+    $again = 'a default string', // 8.0.0 öncesinde bu virgül olamazdı
 )
 {
     // ...
@@ -231,23 +263,21 @@ function takes_many_args(
 
    <sect2 xml:id="functions.arguments.by-reference">
     <title>Gönderimli bağımsız değişken kullanımı</title>
-
     <simpara>
-      Öntanımlı olarak, işlev bağımsız değişkenleri değerleriyle aktarılırlar (bu
-      durumda bir bağımsız değişkenin değeri işlev içinde değiştirildiğinde işlevin
-      çağrıldığı yerdeki değeri bundan etkilenmez. İşlevin çağrıldığı yerdeki
-      değerinin de değişmesini istiyorsanız gönderimli bağımsız değişken
-      kullanmalısınız.
+     Öntanımlı olarak, işlev bağımsız değişkenleri değerleriyle aktarılırlar (bu
+     durumda bir bağımsız değişkenin değeri işlev içinde değiştirildiğinde
+     işlevin çağrıldığı yerdeki değeri bundan etkilenmez. İşlevin çağrıldığı
+     yerdeki değerinin de değişmesini istiyorsanız gönderimli bağımsız değişken
+     kullanmalısınız.
     </simpara>
     <para>
-      Bir işleve bir bağımsız değişkenin daima gönderimli olarak aktarılmasını
-      istiyorsanız, işlev bildiriminde o bağımsız değişkenin başına &amp;
-      karakterini koyarak bunu sağlayabilirsiniz:
+     Bir işleve bir bağımsız değişkenin daima gönderimli olarak aktarılmasını
+     istiyorsanız, işlev bildiriminde o bağımsız değişkenin başına &amp;
+     karakterini koyarak bunu sağlayabilirsiniz:
     </para>
-    <para>
-     <example>
-      <title>- Gönderimli işlev bağımsız değişkenlerinin aktarımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- Gönderimli işlev bağımsız değişkenlerinin aktarımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function şunu_da_ekle(&$dizge)
@@ -260,28 +290,26 @@ echo $dzg;    // 'Bu bir dizgedir ve bir kaç karakter eklenmiştir.'
               //  çıktısını verir.
 ?>
 ]]>
-      </programlisting>
-     </example>
-    </para>
+     </programlisting>
+    </example>
     <para>
-     Gönderimli aktarılması beklenen bir değeri değişkeniyle değil değeriyle
-     aktarmak bir hatadır.
+     Gönderimli aktarılması beklenen bir değeri bağımsız değişkene atamak
+     suretiyle aktarmak bir hatadır.
     </para>
    </sect2>
 
    <sect2 xml:id="functions.arguments.default">
     <title>Öntanımlı bağımsız değişken değerleri</title>
-
     <para>
-      Bir işlevde, bağımsız değişkenler için öntanımlı değerler, değişken ataması
-      biçiminde tanımlanabilir. Öntanımlı değer sadece işlev çağrısı
-      sırasında bağımsız değişken belirtilmemişse kullanılır. Şuna özellikle
-      dikkat edilmelidir: &null; değer öntanımlı değer olarak tanımlanamaz.
+     Bir işlevde, bağımsız değişkenler için öntanımlı değerler, değişken
+     atamasına benzer biçimde tanımlanabilir. Öntanımlı değer sadece işlev
+     çağrısı sırasında bağımsız değişkende değer belirtilmemişse kullanılır.
+     Şuna özellikle dikkat edilmelidir: &null; değer aktarılırsa bu
+     öntanımlı değer olarak ele alınmaz.
     </para>
-    <para>
-     <example>
-      <title>- İşlev içinde öntanımlı bağımsız değişken kullanımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- İşlev içinde öntanımlı bağımsız değişken kullanımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function kahveyap($hangisi = "orta şekerli")
@@ -301,46 +329,42 @@ Bir fincan orta şekerli kahve yapalım.
 Bir fincan kahve yapalım.
 Bir fincan az şekerli kahve yapalım.
 ]]>
-      </screen>
-     </example>
-    </para>
+     </screen>
+    </example>
     <para>
      Öntanımlı değer olarak, diziler, özel &null; türü ve PHP 8.1.0 itibariyle
      <link linkend="language.oop5.basic.new">new SınıfAdı()</link> sözdizimi ile
      nesneler kullanılabilir.
     </para>
-    <para>
-     <example>
-      <title>- Sayıl olmayan türlerin öntanımlı değer olarak kullanımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- Sayıl olmayan türlerin öntanımlı değer olarak kullanımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function kahveyap($hangi = array("orta şekerli"), $neyde = NULL)
 {
     $neyde = is_null($neyde) ? "ocakta" : $neyde;
-    return "Bir fincan ".join(" bir fincan ", $hangi)." kahve $neyde yapıldı.\n";
+    return "Bir fincan ".implode(" bir fincan ", $hangi)." kahve $neyde yapıldı.\n";
 }
 echo kahveyap();
 echo kahveyap(array("çok şekerli", "az şekerli"), "mangalda");
 ?>
 ]]>
-      </programlisting>
-      &example.outputs;
-      <screen>
+     </programlisting>
+     &example.outputs;
+     <screen>
 <![CDATA[
 Bir fincan orta şekerli kahve ocakta yapıldı.
 Bir fincan çok şekerli bir fincan az şekerli kahve mangalda yapıldı.
 ]]>
-      </screen>
-     </example>
-    </para>
-    <para>
-     <example>
-      <title>- Öntanımlı değer olarak nesne kullanımı (PHP 8.1.0 ve sonrası)</title>
-      <programlisting role="php">
+     </screen>
+    </example>
+    <example>
+     <title>- Öntanımlı değer olarak nesne kullanımı (PHP 8.1.0 ve sonrası)</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
-class ÖntanımlıDemleyici {
+class Demleyici {
     public function demle() {
         return 'Çay demleniyor.\n';
     }
@@ -350,7 +374,7 @@ class PorselenDemleyici {
         return 'Özel çayınız demleniyor.\n';
     }
 }
-function çayyap($demleyici = new ÖntanımlıDemleyici)
+function çayyap($demleyici = new Demleyici)
 {
     return $demleyici->demle();
 }
@@ -358,17 +382,16 @@ echo çayyap();
 echo çayyap(new PorselenDemleyici);
 ?>
 ]]>
-      </programlisting>
+     </programlisting>
 
-      &example.outputs;
-      <screen>
+     &example.outputs;
+     <screen>
 <![CDATA[
 Çay demleniyor.
 Özel çayınız demleniyor.
 ]]>
-      </screen>
-     </example>
-    </para>
+     </screen>
+    </example>
 
     <simpara>
      Öntanımlı değer bir değişken, bir sınıf üyesi ya da bir işlev çağrısı
@@ -376,14 +399,13 @@ echo çayyap(new PorselenDemleyici);
     </simpara>
     <para>
      Öntanımlı bağımsız değişkenleri kullanırken, öntanımlama yapılmış tüm
-     bağımsız değişkenlerin öntanımlama yapılmamış tüm bağımsız değişkenlerden sonra yer
-     alması gerektiğine dikkat edin. Aksi takdirde çağrı sırasında bunlar
-     atlanamaz. Aşağıdaki örneği inceleyin:
+     bağımsız değişkenlerin öntanımlama yapılmamış tüm bağımsız değişkenlerden
+     sonra yer  alması gerektiğine dikkat edin. Aksi takdirde çağrı sırasında
+     bunlar atlanamaz. Aşağıdaki örneği inceleyin:
     </para>
-    <para>
-     <example>
-      <title>- Öntanımlı bağımsız değişkenlerin hatalı kullanımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- Öntanımlı bağımsız değişkenlerin hatalı kullanımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function yoğurtyap($miktar = "az", $katkı)
@@ -395,26 +417,27 @@ echo yoğurtyap("çilek");   // "çilek" $miktar olarak işleme alınır ve
                            // tek bağımsız değişken aktarımı hataya yol açar.
 ?>
 ]]>
-      </programlisting>
-      &example.outputs;
-      <screen>
+     </programlisting>
+     &example.outputs;
+     <screen>
 <![CDATA[
-Fatal error: Uncaught ArgumentCountError: Too few arguments to function yoğurtyap(), 1 passed in dnm.php on line 7 and exactly 2 expected in dnm.php:2
+Deprecated: yoğurtyap(): Optional parameter $miktar declared before required parameter $katkı is implicitly treated as a required parameter in script on line 2
+
+Fatal error: Uncaught ArgumentCountError: Too few arguments to function yoğurtyap(), 1 passed in script on line 7 and exactly 2 expected in script:2
 Stack trace:
-#0 dnm.php(7): yoğurtyap('\xC3\xA7ilekli')
+#0 script(7): yoğurtyap('çilek')
 #1 {main}
-  thrown in dnm.php on line 2
+  thrown in script on line 2
+
 ]]>
-      </screen>
-     </example>
-    </para>
+     </screen>
+    </example>
     <para>
       Şimdi, yukarıdakini bununla karşılaştıralım:
     </para>
-    <para>
-     <example>
-      <title>- Öntanımlı bağımsız değişkenlerin doğru kullanımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- Öntanımlı bağımsız değişkenlerin doğru kullanımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function yoğurtyap($katkı, $miktar = "az")
@@ -425,24 +448,22 @@ function yoğurtyap($katkı, $miktar = "az")
 echo yoğurtyap("çilek");   // "çilek" $katkı olarak işleme alınır
 ?>
 ]]>
-      </programlisting>
-      &example.outputs;
-      <screen>
+     </programlisting>
+     &example.outputs;
+     <screen>
 <![CDATA[
 Bir kase az çilek içeren yoğurt yapılıyor.
 ]]>
-      </screen>
-     </example>
-    </para>
+     </screen>
+    </example>
     <para>
      PHP 8.0.0 ve sonrasında, çok sayıda seçimlik bağımsız değişkeni atlamak için
-     <link linkend="functions.named-arguments">isimli bağımsız değişkenler</link>
+     <link linkend="functions.named-arguments">isimli değerler</link>
      kullanılabilir.
     </para>
-    <para>
-     <example>
-      <title>- Öntanımlı işlev bağımsız değişkenlerinin doğru kullanımı</title>
-      <programlisting role="php">
+    <example>
+     <title>- Öntanımlı işlev bağımsız değişkenlerinin doğru kullanımı</title>
+     <programlisting role="php">
 <![CDATA[
 <?php
 function yoğurtyap($katkı = "şeker", $miktar = "az", $tarz = "doğal")
@@ -452,57 +473,62 @@ function yoğurtyap($katkı = "şeker", $miktar = "az", $tarz = "doğal")
 echo makeyogurt($tarz: "süzme");
 ?>
 ]]>
-      </programlisting>
-      &example.outputs;
-      <screen>
+     </programlisting>
+     &example.outputs;
+     <screen>
 <![CDATA[
 Bir kase az çilek içeren süzme yoğurt yapılıyor.
 ]]>
-      </screen>
-     </example>
-    </para>
+     </screen>
+    </example>
     <para>
      PHP 8.0.0 ve sonrasında, işlev çağrısında zorunlu bağımsız değişkenlerin
-     seçimliklerden sonra tanımlanması <emphasis>kullanımdan
-     kaldırılmıştır</emphasis>. Bu genellikle, kullanılmayacak olan öntanımlı
-     değer atlanarak çözümlenir. Bunun tek istisnası, türü örtük olarak &null;
-     yapan <code>Tür $param = null</code> biçimindeki bağımsız değişkenlerdir. Bunun
-     kullanımına hala izin verilmekteyse de bunun yerine,
-     <link linkend="language.types.declarations.nullable">&null; olabilen
-     tür</link> kullanımı önerilmektedir.
-     <example>
-      <title>- Seçimliklerin zorunlu bağımsız değişkenlerden sonra bildirimi</title>
-      <programlisting role="php">
+     seçimliklerden sonra tanımlanması <emphasis>önerilmemektedir</emphasis>.
+     Bu genellikle, kullanılmayacak olan öntanımlı değer atlanarak çözümlenir.
+     Bunun tek istisnası, türü örtük olarak &null; yapan
+     <code>Type $param = null</code> biçimindeki bağımsız değişkenlerdir.
+     Bu kullanım PHP 8.4.0 itibariyle önerilmemektedir ve yerine örtük
+     <link linkend="language.types.declarations.nullable">&null; olabilen tür</link>
+     kullanımı önerilmektedir.
+    </para>
+    <example>
+     <title>- Seçimliklerin zorunlu bağımsız değişkenlerden sonra bildirimi</title>
+     <programlisting role="php">
 <![CDATA[
  <?php
  function foo($a = [], $b) {} // Öntanımlı bağımsız değişken böyle kullanılamaz;
                               // PHP 8.0.0 ve sonrasında kullanımda değil
 
  function foo($a, $b) {}      // İşlevsel olarak aynı, bir uyarı verilmez
- function bar(A $a = null, $b) {} // Hala izin veriliyor; $a null olabiliyor
+ function bar(A $a = null, $b) {} // PHP 8.1.0 itibariyle,
+                                  // $a örtük olarak gereklidir
+                                  // çünkü gerekli olandan önce geliyor
+                                  // fakat örtük olarak null olabilir
+                                  // (öntanımlı değerin null olması
+                                  // PHP 8.4.0 itibariyle önerilmiyor)
  function bar(?A $a, $b) {}       // Önerilen kullanım
  ?>
  ]]>
-      </programlisting>
-     </example>
-    </para>
+     </programlisting>
+    </example>
     <note>
      <simpara>
-      PHP 7.1.0 ve sonrasında, öntanımlı değer belirtilmemiş bir bağımsız değişkenin
-      atlanması <classname>ArgumentCountError</classname> yavrulanmasına yol
-      açmaktadır; önceki sürümlerde sadece bir uyarı çıktılanırdı.
+      PHP 7.1.0 ve sonrasında, öntanımlı değer belirtilmemiş bir bağımsız
+      değişkenin atlanması <classname>ArgumentCountError</classname> oluşmasına
+      yol açmaktadır; önceki sürümlerde sadece bir uyarı çıktılanırdı.
      </simpara>
     </note>
 
     <note>
      <simpara>
-      Gönderimli aktarılabilen bağımsız değişkenler öntanımlı değer içerebilir.
+      Gönderimli değer aktarılabilen bağımsız değişkenlerin öntanımlı değeri
+      olabilir.
      </simpara>
     </note>
    </sect2>
 
    <sect2 xml:id="functions.variable-arg-list">
-    <title>Değişken uzunlukta bağımsız değişken listesi</title>
+    <title>Keyfi sayıda bağımsız değişken listesi</title>
 
     <simpara>
      PHP, kullanıcı tanımlı işlevlerde bağımsız değişken listesinin sonuna
@@ -510,14 +536,13 @@ Bir kase az çilek içeren süzme yoğurt yapılıyor.
     </simpara>
 
     <para>
-     Bağımsız değişken listeleri, işlevin değişken sayıda bağımsız değişken kabul ettiğini
-     belirtmek için <literal> ... </literal> simgesini içerebilir. Bu durumda
-     bağımsız değişkenler değişkene bir dizi olarak aktarılır:
+     Bağımsız değişken listeleri, işlevin keyfi sayıda bağımsız değişken kabul
+     ettiğini belirtmek için <literal> ... </literal> simgesini içerebilir. Bu
+     durumda bağımsız değişkenler değişkene bir dizi olarak aktarılır:
     </para>
 
-    <para>
-     <example>
-     <title>- Değişken uzunlukta bağımsız değişkenler için <literal>...</literal> kullanımı</title>
+    <example>
+     <title>- Keyfi sayıda bağımsız değişkenler için <literal>...</literal> kullanımı</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -541,7 +566,6 @@ echo sum(1, 2, 3, 4);
 ]]>
      </screen>
     </example>
-   </para>
 
    <para>
     Bir diziyi, bir <classname>Traversable</classname> değişkeni veya bir
@@ -576,11 +600,21 @@ echo add(...$a);
     </example>
    </para>
 
+   <simpara>
+    PHP 8.0.0 itibariyle, dizge anahtarlı değerler
+    <link linkend="functions.named-arguments">isimli değerler</link> olarak
+    aktarılabiliyor. Tek bir açılmış (unpacked) değer içinde, tamsayı anahtarlı
+    bir eleman, dizge anahtarlı bir elemandan sonra gelemez; aksi takdirde bir
+    <exceptionname>Error</exceptionname> oluşur. Aynı sözdizimi dizi tanımlarında
+    mevcuttur, bkz:
+    <link linkend="language.types.array.unpacking">dizi açma</link>.
+   </simpara>
+
    <para>
-    <literal>...</literal> dizgeciğinden önce normal konumsal bağımsız değişkenler
-    belirtilebilir. Bu durumda <literal>...</literal> ile üretilen diziye
-    sadece konumsal bağımsız değişkenlerle eşleşen sonuncu bağımsız değişkeni izleyen
-    eşleşmeyen bağımsız değişkenler eklenir.
+    <literal>...</literal> dizgeciğinden önce normal konumsal bağımsız
+    değişkenler belirtilebilir. Bu durumda <literal>...</literal> ile üretilen
+    diziye sadece konumsal bağımsız değişkenlerle eşleşen sonuncu bağımsız
+    değişkeni izleyen eşleşmeyen bağımsız değişkenler eklenir.
    </para>
 
    <para>
@@ -589,7 +623,7 @@ echo add(...$a);
     eklenebilir. Bu durumda <literal>...</literal> kapsamındaki tüm
     bağımsız değişkenlerin bu tür bildirimi ile eşleşmesi gerekir.
     <example>
-     <title>Değişken bağımsız değişkenlerde tür bildirimi</title>
+     <title>- Keyfi sayıda bağımsız değişkenlerde tür bildirimi</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -614,7 +648,12 @@ echo total_intervals('d', null);
      <screen>
 <![CDATA[
 3 gün
-Catchable fatal error: Argument 2 passed to total_intervals() must be an instance of DateInterval, null given, called in - on line 14 and defined in - on line 2
+Fatal error: Uncaught TypeError: total_intervals(): Argument #2 must be of type DateInterval, null given, called in script on line 15 and defined in script:2
+Stack trace:
+#0 script(15): total_intervals('d', NULL)
+#1 {main}
+  thrown in script on line 2
+
 ]]>
      </screen>
     </example>
@@ -622,7 +661,7 @@ Catchable fatal error: Argument 2 passed to total_intervals() must be an instanc
 
    <para>
     Son olarak, <literal>...</literal> dizgeciğinin önüne bir
-    <literal>&amp;</literal> ekleyerek değişken bağımsız değişkenleri
+    <literal>&amp;</literal> ekleyerek keyfi sayıdaki bağımsız değişkenleri
     <link linkend="functions.arguments.by-reference">gönderimli</link>
     olarak da aktarabilirsiniz.
    </para>
@@ -630,26 +669,29 @@ Catchable fatal error: Argument 2 passed to total_intervals() must be an instanc
   </sect2>
 
   <sect2 xml:id="functions.named-arguments">
-   <title>İsimli bağımsız değişkenler</title>
+   <title>İsimli değerler</title>
 
    <para>
-    PHP 8.0.0, var olan konumsal bağımsız değişkenlerin bir uzantısı olarak isimli
-    bağımsız değişkenleri tanıttı. İsimli bağımsız değişkenler, bağımsız değişkenlerin konuma
+    PHP 8.0.0, var olan konumsal bağımsız değişkenlerin bir uzantısı olarak
+    isimli değerleri tanıttı. İsimli değerler, bağımsız değişkenlerin konuma
     göre değil bağımsız değişken adına göre işleve iletilmesine izin verir. Bu,
-    bağımsız değişkeni kendini belgelendiren bağımsız değişken haline, bağımsız değişkenleri de
-    sıralamadan bağımsız hale getirir ve öntanımlı değerlerin keyfi olarak
-    atlanmasına izin verir.
+    bağımsız değişkeni kendini belgelendiren bağımsız değişken haline, bağımsız
+    değişkenleri de sıralamadan bağımsız hale getirir ve öntanımlı değerlerin
+    keyfi olarak atlanmasına izin verir.
    </para>
 
    <para>
-    İsimli bağımsız değişkenler, değerin önüne iki nokta üst üste ile bağımsız değişken
-    adı eklenerek iletilir. Ayrılmış anahtar sözcüklerin bağımsız değişken adları
-    olarak kullanılmasına izin verilir. Bağımsız değişken adı bir tanımlayıcı
-    olmalıdır, bir değişkenle belirtilmesine izin verilmez.
+    İsimli değerler, değerin önüne iki nokta üst üste ile bağımsız değişken
+    adı eklenerek iletilir. Bir dizideki anahtar sözcüklerinin bağımsız değişken
+    adları olarak kullanılmasına izin verilir. Bağımsız değişken adı işlevin
+    özgün tanımında belirtilmiş ad olmalıdır, herhangi bir değişkenle
+    belirtilmesine izin verilmez (Özgün tanıma ilişkin bağımsız değişken adları
+    için ingilizce belgeye bakınız, türkçe belgedeki adlar anlaşılırlık için
+    türkçeye çevrilmiş adlardır).
    </para>
    <para>
     <example>
-     <title>- İsimli bağımsız değişken sözdizimi</title>
+     <title>- İsimli değer sözdizimi</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -682,7 +724,7 @@ array_fill(start_index: 0, count: 100, value: 50);
    </para>
    <para>
     <example>
-     <title>- Farklı bağımsız değişken sırasıyla yukarıdaki örnek</title>
+     <title>- Farklı değişken sırasıyla yukarıdaki örnek</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -693,20 +735,21 @@ array_fill(value: 50, count: 100, start_index: 0);
     </example>
    </para>
    <para>
-    İsimli bağımsız değişkenler konumsal bağımsız değişkenlerle birleştirilebilir. Bu
-    durumda, isimli bağımsız değişkenler konumsal bağımsız değişkenlerden sonra gelmelidir.
+    İsimli bağımsız değişkenler konumsal bağımsız değişkenlerle
+    birleştirilebilir. Bu durumda, isimli değerler konumsal bağımsız
+    değişkenlerden sonra gelmelidir.
     Sıralarına bakılmaksızın, bir işlevin isteğe bağlı bağımsız değişkenlerinden
     yalnızca bazılarını belirtmek de mümkündür.
    </para>
    <para>
     <example>
-     <title>- İsimli bağımsız değişkenlerle konumsal bağımsız değişkenleri birleştirmek
+     <title>- İsimli değerlerle konumsal bağımsız değişkenleri birleştirmek
      </title>
      <programlisting role="php">
       <![CDATA[
 <?php
 htmlspecialchars($string, double_encode: false);
-// Same as
+// Yukarıdaki ile aynı
 htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', false);
 ?>
 ]]>
@@ -715,33 +758,35 @@ htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', fa
    </para>
 
    <para>
-    Aynı bağımsız değişkeni birden fazla kullanmak bir <classname>Error</classname>
+    Aynı bağımsız değişkeni birden fazla kullanmak <classname>Error</classname>
     istisnasına yol açar.
    </para>
    <example>
     <title>- Aynı bağımsız değişkenin birden fazla kullanımında
-     <classname>Error</classname> yavrulanması
+     <classname>Error</classname> istisnası
     </title>
     <programlisting role="php">
      <![CDATA[
 <?php
 function foo($param) { ... }
 foo(param: 1, param: 2);
-// Hata: $param isimli bağımsız değişkeni önceki bağımsız değişkeni geçersiz kılıyor
+// Error: $param bağımsız değişkeni önceki bağımsız değişkeni geçersiz kılıyor
 foo(1, param: 2);
-// Hata: $param isimli bağımsız değişkeni önceki bağımsız değişkeni geçersiz kılıyor
+// Error: $param bağımsız değişkeni önceki bağımsız değişkeni geçersiz kılıyor
 ?>
 ]]>
     </programlisting>
    </example>
    <para>
-    PHP 8.1.0 itibariyle, bağımsız değişken genişletmesinden sonra isimli bağımsız değişken
-    kullanımına izin verilmektedir ancak, isimli bağımsız değişkenin genişletmedeki
+    PHP 8.1.0 itibariyle, dizi genişletmesinden sonra isimli değer
+    kullanımına izin verilmektedir ancak, isimli değerin genişletmedeki
     bağımsız değişkeni geçersiz kılmaması <emphasis>gerekir</emphasis>.
+    Ancak, isimli değerden sonra dizi genişletmesi yapılamaz; böyle
+    bir işlem ölümcül bir hataya yol açar.
    </para>
 
    <example>
-    <title>- Genişletme sonrası isimli bağımsız değişken kullanımı</title>
+    <title>- Genişletme sonrası isimli değer kullanımı</title>
     <programlisting role="php">
 <![CDATA[
 <?php
@@ -750,11 +795,17 @@ function foo($a, $b, $c = 3, $d = 4) {
 }
 var_dump(foo(...[1, 2], d: 40)); // 46
 var_dump(foo(...['b' => 2, 'a' => 1], d: 40)); // 46
-var_dump(foo(...[1, 2], b: 20)); // Ölümcül hata. İsimli bağımsız değişken $b, genişletmedekini geçersiz kılıyor
+var_dump(foo(...[1, 2], b: 20)); // Ölümcül hata. İsimli değer $b, genişletmedekini geçersiz kılıyor
 ?>
 ]]>
      </programlisting>
     </example>
+    <simpara>
+     Bazı dahili işlevler —örneğin <function>session_set_save_handler</function>—
+     bağımsız değişken içermeksizin veya özgün işlevdeki bağımsız değişken
+     adlarından farklı adlarla belgelenmiştir. Bu adlar, isimli değerlerde
+     kullanılamaz ve kullanıldıkları takdirde hataya yol açar.
+    </simpara>
 
    </sect2>
   </sect1>
@@ -808,6 +859,7 @@ function small_numbers()
 
 // Burada dizi üyeleri tek tek toplanmaktadır
 [$zero, $one, $two] = small_numbers();
+var_dump($zero, $one, $two);
 
 // 7.1.0 öncesinde, bu sadece list() oluşumu ile sağlanabilirdi
 list($zero, $one, $two) = small_numbers();
@@ -873,12 +925,12 @@ $newref =& returns_reference();
 <![CDATA[
 <?php
 function foo() {
-    echo "In foo()<br />\n";
+    echo "In foo()\n";
 }
 
 function bar($arg = '')
 {
-    echo "In bar(); argument was '$arg'.<br />\n";
+    echo "In bar(); argument was '$arg'.\n";
 }
 
 // Bu echo için sarmalayıcı işlevdir
@@ -935,7 +987,7 @@ $foo->$funcname();  // Bu $foo->Variable() işlevini çağıracaktır
     Static türünden yöntemleri çağırırken işlev çağrısı 'static property'
     işlecinden daha güçlüdür:
     <example>
-     <title>Statik özellikli yöntem çağrısı örneği</title>
+     <title>- Statik özellikli yöntem çağrısı örneği</title>
      <programlisting role="php">
 <![CDATA[
 <?php
@@ -944,17 +996,24 @@ class Foo
     static $variable = 'static property';
     static function Variable()
     {
-        echo 'Method Variable called';
+        echo "Method Variable called\n";
     }
 }
 
-echo Foo::$variable; // Bu 'static property' basar. Bu bağlamda $variable gerekmez.
+echo Foo::$variable ."\n";; // Bu 'static property' basar. Bu bağlamda $variable gerekmez.
 $variable = "Variable";
 Foo::$variable();  // Bu bağlamda $variable değişkenini okuyan $foo->Variable() çağrılır.
 
 ?>
 ]]>
      </programlisting>
+     &example.outputs;
+     <screen>
+<![CDATA[
+static property
+Method Variable called
+]]>
+     </screen>
     </example>
    </para>
    <para>
@@ -994,8 +1053,7 @@ $func(); // "bar" basar
       <member><function>is_callable</function></member>
       <member><function>call_user_func</function></member>
       <member><function>function_exists</function></member>
-      <member><link linkend="language.variables.variable">değişken
-        değişkenler </link></member>
+      <member><link linkend="language.variables.variable">değişken değişkenler</link></member>
      </simplelist>
     </para>
    </sect2>
@@ -1008,21 +1066,22 @@ $func(); // "bar" basar
     PHP standart olarak birçok işlev ve oluşum ile birlikte gelmektedir.
     Bunun yanında, özel PHP eklentilerinin derlenmesini gerektiren, aksi
     takdirde "tanımsız işlev" hatası üreten işlevler de mevcuttur. Örneğin,
-    <function>imagecreatetruecolor</function> gibi <link linkend="ref.image"
-    >görüntü</link> işlevlerini kullanabilmek için, PHP'yi
-    <productname>GD</productname> desteğiyle derlemiş olmanız gerekir. Ya da,
-    <function>mysqli_connect</function> işlevini kullanabilmek için, PHP'nin
-    <link linkend="book.mysqli">MySQLi</link> desteği ile derlenmiş olması
-    gerekmektedir. Bunların yanında, bütün PHP sürümlerine eklenen <link
-    linkend="ref.strings">dizge</link> ve <link linkend="ref.var"
-    >değişken</link> işlevleri gibi birçok çekirdek işlev de mevcuttur.
-    <function>phpinfo</function> ya da
+    <function>imagecreatetruecolor</function> gibi
+    <link linkend="ref.image">görüntü</link> işlevlerini kullanabilmek için,
+    PHP'yi <productname>GD</productname> desteğiyle derlemiş olmanız gerekir.
+    Ya da, <function>mysqli_connect</function> işlevini kullanabilmek için,
+    PHP'nin <link linkend="book.mysqli">MySQLi</link> desteği ile derlenmiş
+    olması gerekmektedir. Bunların yanında, bütün PHP sürümlerine eklenen
+    <link linkend="ref.strings">dizge</link> ve
+    <link linkend="ref.var">değişken</link> işlevleri gibi birçok çekirdek
+    işlev de mevcuttur. <function>phpinfo</function> ya da
     <function>get_loaded_extensions</function> işlevlerine yapılacak bir
     çağrı ile PHP'ye hangi eklentilerin yüklenmiş olduğunu görebilirsiniz.
     Birçok uzantı öntanımlı olarak etkinleştirilmiş olup PHP Kılavuzunda bu
     eklentilerle ilgili geniş bilgi verilmiştir. PHP'yi nasıl yapılandırmanız
-    gerektiğiyle ilgili bilgiyi <link linkend="configuration"
-    >yapılandırma</link> ve <link linkend="install">kurulum</link> bölümleri
+    gerektiğiyle ilgili bilgiyi
+    <link linkend="configuration">yapılandırma</link> ve
+    <link linkend="install">kurulum</link> bölümleri
     ile eklerdeki özel bölümlerde bulabilirsiniz.
    </para>
    <para>
@@ -1040,8 +1099,8 @@ $func(); // "bar" basar
    </para>
    <note>
     <simpara>
-     Bir işleve, işlevin kabul etmeyeceği bir bağımsız değişken (örneğin, bir dizge
-     gerekirken bir dizi) belirtilmesi durumunda işlevin döndüreceği değer
+     Bir işleve, işlevin kabul etmeyeceği bir bağımsız değişken (örneğin, bir
+     dizge gerekirken bir dizi) belirtilmesi durumunda işlevin döndüreceği değer
      tanımsızdır (beklenen değer olmayabilir). Böyle bir durumda çoğunlukla
      &null; döner, fakat bu böyle düzenlenmiş demek değildir ve buna
      güvenilmemelidir. PHP 8.0.0 itibariyle, böyle bir durumda bir
@@ -1063,9 +1122,9 @@ $func(); // "bar" basar
      bağımsız değişkeninde &string; türünde bir değer alabileceği belirtilmiş,
      &null; olabileceği belirtilmemiştir. Geriye uyumluluk adına PHP zorlayıcı
      kipte bu bağımsız değişkene değer olarak &null; aktarılmasına izin vermekte
-     olup bağımsız değişken örtük olarak <type>string</type> türüne dönüştürülmekte
-     ve sonuçta değer <literal>""</literal> olmaktadır. Katı kipte ise bunun
-     aksine, <classname>TypeError</classname> çıktılanmaktadır.
+     olup bağımsız değişken örtük olarak <type>string</type> türüne
+     dönüştürülmekte ve sonuçta değer <literal>""</literal> olmaktadır. Katı
+     kipte ise bunun aksine, <classname>TypeError</classname> çıktılanmaktadır.
     </para>
 
     <informalexample>
@@ -1158,7 +1217,7 @@ $greet('PHP');
    </simpara>
 
    <example>
-    <title>Değikenleri üst etki alanından miras almak</title>
+    <title>Değişkenleri üst etki alanından miras almak</title>
     <programlisting role="php">
 <![CDATA[
 <?php
@@ -1200,25 +1259,32 @@ $example = function ($arg) use ($message) {
 };
 $example("hello");
 
+// Kapsamlar değerleri herhangi bir işlev gibi döndürebilir
 // Dönüş türü bildirimi use sözcüğündan sonra gelir
-$example = function () use ($message): string {
-    return "hello $message";
+$example = function () use ($message): array {
+    return ["hello", $message];
+
 };
 var_dump($example());
 >
 ]]>
     </programlisting>
-    &example.outputs.similar;
+    &example.outputs;
     <screen>
 <![CDATA[
-Notice: Undefined variable: message in /example.php on line 6
+Warning: Undefined variable $message in script on line 8
 NULL
 string(5) "hello"
 string(5) "hello"
 string(5) "hello"
 string(5) "world"
 string(11) "hello world"
-string(11) "hello world"
+array(2) {
+  [0]=>
+  string(5) "hello"
+  [1]=>
+  string(5) "world"
+}
 ]]>
     </screen>
    </example>
@@ -1290,7 +1356,7 @@ $sepetim->ekle('Yumurta', 6);
 
 // %5 KDV ile toplamı döndürelim
 print $sepetim->Toplam(0.05) . "\n";
-// sonuç: is 54.29
+// sonuç: 54.29
 ?>
 ]]>
      </programlisting>
@@ -1347,7 +1413,7 @@ object(Test)#1 (0) {
     </para>
     <para>
      <example>
-      <title>- Statik anonim bir işlevin içinde <literal>$this</literal>
+      <title>- Statik anonim işlevin içinde <literal>$this</literal>
         kullanmaya çalışmak</title>
       <programlisting role="php">
 <![CDATA[
@@ -1371,8 +1437,13 @@ new Foo();
       &example.outputs;
       <screen>
 <![CDATA[
-Notice: Undefined variable: this in %s on line %d
-NULL
+Fatal error: Uncaught Error: Using $this when not in object context in script:7
+Stack trace:
+#0 script(9): Foo::{closure:Foo::__construct():6}()
+#1 script(12): Foo->__construct()
+#2 {main}
+  thrown in script on line 7
+
 ]]>
       </screen>
      </example>
@@ -1398,7 +1469,13 @@ $func();
       &example.outputs;
       <screen>
 <![CDATA[
-Warning: Cannot bind an instance to a static closure in %s on line %d
+Warning: Cannot bind an instance to a static closure, this will be an error in PHP 9 in script on line 5
+
+Fatal error: Uncaught Error: Value of type null is not callable in script:6
+Stack trace:
+#0 {main}
+  thrown in script on line 6
+
 ]]>
       </screen>
      </example>
@@ -1417,6 +1494,20 @@ Warning: Cannot bind an instance to a static closure in %s on line %d
         </row>
        </thead>
        <tbody>
+        <row>
+         <entry>8.5.0</entry>
+         <entry>
+          Kapsamlar artık sabit ifadelerinde kullanılabiliyor (öntanımlı özellik
+          değerleri, öznitelik bağımsız değişkenleri, sabitler gibi).
+         </entry>
+        </row>
+        <row>
+         <entry>8.3.0</entry>
+         <entry>
+          <link linkend="language.oop5.magic">Sihirli yöntemler</link>den
+          oluşturulan kapsamlar isimli değerleri kabul edebiliyor.
+         </entry>
+        </row>
         <row>
          <entry>7.1.0</entry>
          <entry>
@@ -1452,7 +1543,7 @@ Warning: Cannot bind an instance to a static closure in %s on line %d
    </simpara>
    <simpara>
     Anonim işlevler ve ok işlevlerinin ikisi de
-    <link linkend="class.closure"><classname>Closure</classname></link>
+    <classname>Closure</classname>
     sınıfı kullanılarak gerçeklenmiştir.
    </simpara>
 
@@ -1523,10 +1614,10 @@ var_export($fn(5)(10));
     </example>
    </para>
    <simpara>
-    Anonim işlevlere benzer olarak, ok işlevleri sözdizimi de, bağımsız değişken ve
-    dönüş türleri dahil, öntanımlı değerler, değişken sayıda bağımsız değişkenler,
-    gönderimli aktarım ve dönüşler gibi rasgele işlev imzalarına da izin
-    verir. Aşağıdaki ok işlevlerinin tamamı geçerli örneklerdir:
+    Anonim işlevlere benzer olarak, ok işlevleri sözdizimi de, bağımsız değişken
+    ve dönüş türleri dahil, öntanımlı değerler, keyfi sayıda bağımsız
+    değişkenler, gönderimli aktarım ve dönüşler gibi rasgele işlev imzalarına da
+    izin verir. Aşağıdaki ok işlevlerinin tamamı geçerli örneklerdir:
    </simpara>
    <para>
     <example>
@@ -1699,6 +1790,14 @@ $privateMethod();
 // Ölümcül hata: private yöntem Foo::privateMethod() küresel etki alanında çağrılıyor.
 // Bunun nedeni, çağrının Foo dışında yapılması ve
 // görünürlüğün bu noktadan denetlenmesidir.
+]]>
+     </programlisting>
+    </example>
+   </para>
+   <informalexample>
+    <programlisting role="php">
+<![CDATA[
+<?php
 
 class Foo1 {
     public function getPrivateMethod() {
@@ -1714,7 +1813,31 @@ class Foo1 {
 $foo1 = new Foo1;
 $privateMethod = $foo1->getPrivateMethod();
 $privateMethod();  // Foo1::privateMethod
-?>
+]]>
+    </programlisting>
+   </informalexample>
+
+   <para>
+    PHP 8.6.0 itibariyle, <classname>Closure</classname> oluşturulurken
+    değerlerin bir kısmı sağlanabilir; diğerleri içinse <code>?</code> yer
+    tutucusu kullanılabilir. Bkz:
+    <link linkend="functions.partial-application">kısmi işlev uygulaması</link>.
+    <example>
+     <title>- Basit kısmi işlev uygulaması</title>
+     <programlisting role="php" annotations="non-interactive">
+<![CDATA[
+<?php
+class Foo {
+    public function method($first, $second) {}
+    public static function staticmethod($first, $second) {}
+}
+
+$obj = new Foo();
+
+$partial1 = $obj->method(1, ?);          // $second kabul eder
+$partial2 = $obj->method(?, 2);          // $first  kabul eder
+$partial3 = Foo::staticmethod(1, ...);   // kalanları kabul eder
+
 ]]>
      </programlisting>
     </example>
@@ -1747,6 +1870,343 @@ $obj?->prop->method(...);
      </informalexample>
     </para>
    </note>
+
+   <sect2 role="changelog">
+    &reftitle.changelog;
+    <informaltable>
+     <tgroup cols="2">
+      <thead>
+       <row>
+        <entry>&Version;</entry>
+        <entry>&Description;</entry>
+       </row>
+      </thead>
+      <tbody>
+       <row>
+        <entry>8.5.0</entry>
+        <entry>
+         Birinci sınıf çağrılabilirler artık sabit ifadelerinde (örneğin
+         öntanımlı özellik değerleri, öznitelik bağımsız değişkenleri, sabitler)
+         kullanılabilir.
+        </entry>
+       </row>
+      </tbody>
+     </tgroup>
+    </informaltable>
+   </sect2>
+  </sect1>
+  <sect1 xml:id="functions.partial-application">
+   <title>Kısmi işlev uygulaması</title>
+
+   <simpara>
+    Kısmi işlev uygulaması, PHP 8.6.0 sürümü itibariyle kullanılabilir
+    durumdadır. Bağımsız değişkenlerin bir kısmının sağlandığı ve diğerleri
+    için yer tutucuların kullanıldığı bir işlev veya yöntem çağrısı, söz konusu
+    çağrıyı hemen gerçekleştirmez. Bunun yerine, yer tutucu ile değiştirilmiş
+    olan nağımsız değişkenleri bünyesinde barındıran bir
+    <classname>Closure</classname> (kapsam) nesnesi oluşturur. Bu özellik,
+    hiçbir bağımsız değişkenin sağlanmadığı özel bir durum olan
+    <link linkend="functions.first_class_callable_syntax">birinci sınıf
+    çağrılabilir sözdizimi</link>ni genişletir; çağrılabilir herhangi bir ifade
+    kullanılabilir ve çağrılacak işlev ya da yöntem,
+    <classname>Closure</classname> oluşturulduğu anda belirlenir.
+   </simpara>
+
+   <itemizedlist>
+    <listitem>
+     <simpara>
+      <code>?</code>, tam olarak bir bağımsız değişkeni temsil eder.
+      Özgün işlevin bağımsız değişkeni isteğe bağlı olsa bile,
+      <classname>Closure</classname> içindeki karşılık gelen bağımsız
+      değişken her zaman zorunludur.
+     </simpara>
+    </listitem>
+    <listitem>
+     <simpara>
+      <code>...</code> ifadesi, başka şekilde belirtilmemiş tüm bağımsız
+      değişkenleri temsil eder. Bunlar varsayılan değerlerini korurlar; keyfi
+      sayıda bağımsız değişkenler ise yine keyfi sayıda değer almaya devam eder.
+      Bu ifade yalnızca bir kez kullanılabilir ve mutlaka son bileşen olmalıdır.
+     </simpara>
+    </listitem>
+   </itemizedlist>
+
+   <example>
+    <title>- Kısmi işlev uygulaması</title>
+    <programlisting role="php">
+<![CDATA[
+<?php
+function volume(int $length, int $width, int $height): int
+{
+    return $length * $width * $height;
+}
+
+// "?" tam olarak tek bir bileşeni temsil eder
+$closure = volume(2, ?, 4);
+// eşdeğeri: static fn(int $width): int => volume(2, $width, 4)
+var_dump($closure(3));
+
+$closure = volume(?, 3, ?);
+// eşdeğeri: static fn(int $length, int $height): int => volume($length, 3, $height)
+var_dump($closure(2, 4));
+
+// "..." kalan tüm bileşenleri temsil eder
+$closure = volume(2, ...);
+// eşdeğeri: static fn(int $width, int $height): int => volume(2, $width, $height)
+var_dump($closure(3, 4));
+
+// Sunulan her bir bileşenle birlikte, "..." yalnızca çağrıyı geciktirir.
+$closure = volume(2, 3, 4, ...);
+// eşdeğeri: static fn(): int => volume(2, 3, 4)
+var_dump($closure());
+?>
+]]>
+    </programlisting>
+    &example.outputs;
+    <screen>
+<![CDATA[
+int(24)
+int(24)
+int(24)
+int(24)
+]]>
+    </screen>
+   </example>
+
+   <simpara>
+    Kısmi işlev uygulaması,
+    <link linkend="language.operators.functional">boru işleci</link> tarafından
+    beklenen tek bileşenli çağrılabiliri sağlamanın kullanışlı bir yoludur.
+   </simpara>
+
+   <example>
+    <title><literal>|&gt;</literal> ile kısmi işlev uygulaması</title>
+    <programlisting role="php">
+<![CDATA[
+<?php
+echo ' Hello  World '
+    |> trim(...)
+    |> str_replace(' ', '', ?)
+    |> strtoupper(...)
+    |> str_pad(?, 12, '*', STR_PAD_BOTH);
+?>
+]]>
+    </programlisting>
+    &example.outputs;
+    <screen>
+<![CDATA[
+*HELLOWORLD*
+]]>
+    </screen>
+   </example>
+
+   <simpara>
+    <classname>Closure</classname> öğesinin bileşenleri; adlarını,
+    tür bildirimlerini, gönderim yoluyla aktarım biçimlerini ve dönüş türlerini
+    özgün işlevden alır. Bağımsız değişkenlerin kendileri de sabit ifadeler olmak
+    kaydıyla, kısmi işlev uygulaması sabit ifadelerde kullanılabilir
+   </simpara>
+
+   <sect2 xml:id="functions.partial-application.named">
+    <title>İsimli yer tutucular</title>
+
+    <simpara>
+     <link linkend="functions.named-arguments">İsimli değerler</link>, bir
+     bağımsız değişken sağlamak için kullanılabilir; ayrıca <code>isim: ?</code>
+     sözdizimiyle bir yer tutucuya da isim verilebilir. Normal bir çağrıda olduğu
+     gibi, bunlar da konumsal bağımsız değişkenlerden sonra gelmelidir.
+     <classname>Closure</classname> bileşenleri, isimli yer tutucuların yazıldığı
+     sırayı takip eder; bu da söz konusu bileşenlerin yeniden sıralanabilmesini
+     mümkün kılar.
+    </simpara>
+
+    <example>
+     <title>- İsimli yer tutucular</title>
+     <programlisting role="php">
+<![CDATA[
+<?php
+// Kapsam bileşenleri önce $subject, ardından $search şeklindedir.
+$remove = str_replace(subject: ?, search: ?, replace: '');
+
+var_dump($remove('a-b-c', '-'));
+?>
+]]>
+     </programlisting>
+     &example.outputs;
+     <screen>
+<![CDATA[
+string(3) "abc"
+]]>
+     </screen>
+    </example>
+   </sect2>
+
+   <sect2 xml:id="functions.partial-application.evaluation">
+    <title>Bağımsız değişkenlerin değerlendirilmesi</title>
+
+    <simpara>
+     Sağlanan bileşenler, <classname>Closure</classname> oluşturulduğu sırada
+     bir kez değerlendirilir; çağrıldıkları her seferde yeniden
+     değerlendirilmezler. Bu durum, aynı çağrıyı kapsayan ve gövdesi her çağrıda
+     yeniden değerlendirilen bir
+     <link linkend="functions.arrow">ok işlevinden</link> farklıdır.
+    </simpara>
+
+    <example>
+     <title>- Bileşenler, <classname>Closure</classname> oluşturulduğu sırada
+     değerlendirilir</title>
+     <programlisting role="php">
+<![CDATA[
+<?php
+function now(): string
+{
+    echo "now() çağrıldı\n";
+    return '12:00';
+}
+
+function greet(string $name, string $time): string
+{
+    return "Merhaba $name, saat $time\n";
+}
+
+$arrow = fn(string $name) => greet($name, now());
+echo "Ok işlevi oluşturuldu\n";
+echo $arrow('Alice');
+echo $arrow('Alice');
+
+echo "\n====\n\n";
+
+$partial = greet(?, now());
+echo "Kısmi uygulama oluşturuldu\n";
+echo $partial('Bob');
+echo $partial('Bob');
+?>
+]]>
+     </programlisting>
+     &example.outputs;
+     <screen>
+<![CDATA[
+Ok işlevi oluşturuldu
+now() çağrıldı
+Merhaba Alice, saat 12:00
+now() çağrıldı
+Merhaba Alice, saat 12:00
+
+====
+
+now() çağrıldı
+Kısmi uygulama oluşturuldu
+Merhaba Bob, saat 12:00
+Merhaba Bob, saat 12:00
+]]>
+     </screen>
+    </example>
+   </sect2>
+
+   <sect2 xml:id="functions.partial-application.extra-arguments">
+    <title>Ek bağımsız değişkenler</title>
+
+    <simpara>
+     Eğer <code>...</code> yer tutucusu kullanılmazsa,
+     <classname>Closure</classname> nesnesine bileşenlerin ötesinde iletilenler
+     göz ardı edilir. Eğer kullanılırsa, bu bileşenler özgün işleve aktarılır.
+     Bu durum, <classname>Closure</classname> nesnesinin, beklenenden daha fazla
+     bileşen (örneğin bir dizi öğesinin anahtarı gibi) ileten bir işlev
+     tarafından geri çağrım olarak kullanıldığı durumlarda önem kazanır; zira
+     <code>...</code> sayesinde bu bileşenler, özgün işlevin isteğe bağlı
+     bağımsız değişkenlerine ulaşabilir.
+    </simpara>
+
+    <example>
+     <title>- Ek bağımsız değişkenler yalnızca <code>...</code> ile iletilir</title>
+     <programlisting role="php">
+<![CDATA[
+<?php
+function greet(string $name, string $greeting = 'Merhaba'): string
+{
+    return "$greeting $name\n";
+}
+
+// İkinci bileşen yok sayılır
+$closure = greet(?);
+echo $closure('Alice', 'Elveda');
+
+// İkinci bileşen greet() işlevine aktarılır
+$closure = greet(?, ...);
+echo $closure('Alice', 'Elveda');
+?>
+]]>
+     </programlisting>
+     &example.outputs;
+     <screen>
+<![CDATA[
+Merhaba Alice
+Elveda Alice
+]]>
+     </screen>
+    </example>
+   </sect2>
+   <sect2 xml:id="functions.partial-application.errors">
+    <title>Sınırlamalar</title>
+
+    <itemizedlist>
+     <listitem>
+      <simpara>
+       Nesne oluşturma (örn. <code>new Foo(1, ?)</code>) desteklenmiyor
+       çünkü <code>new Foo()</code> sözdizimi bir çağrı sayılmaz.
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       Yer tutucular
+       <link linkend="language.oop5.basic.nullsafe">güvenli null işleci</link>
+       ile birleştirilemez.
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       Yer tutucular
+       <link linkend="functions.variable-arg-list">keyfi sayıda bağımsız değişken listesi</link>
+       ile birleştirilemez.
+      </simpara>
+     </listitem>
+     <listitem>
+      <simpara>
+       Çağıran kapsamı inceleyen işlevler (örn. <function>compact</function>,
+       <function>extract</function>, <function>func_get_args</function> ve
+       <function>get_defined_vars</function>) kullanılamaz. Yoksa
+       <exceptionname>Error</exceptionname> istisnası oluşur.
+      </simpara>
+     </listitem>
+    </itemizedlist>
+
+    <example>
+     <title>- Derleme zamanı hatasına yol açan geçersiz kullanımr</title>
+     <programlisting role="php" annotations="non-interactive">
+<![CDATA[
+<?php
+new Foo(1, ?);             // 'new' ifadesi için Closure oluşturulamaz
+
+$obj?->method(1, ?);       // Güvenli null işleci ile Closure oluşturma
+                           // birleştirilemez
+
+foo(?, ...$array);         // Kısmi uygulama ve keyfi sayıda bağımsız değişken
+                           // listesi birleştirilemez
+
+foo(..., ?);               // keyfi sayıda bağımsız değişken
+                           // listesi son bileşen olmalıdır
+foo(a: 1, ?);              // İsimli değerden sonra konumsal bağımsız değiken
+                           // kullanılamaz
+]]>
+     </programlisting>
+    </example>
+
+    <simpara>
+     <classname>Closure</classname> oluşturulurken bağımsız değişkenlerin ve
+     yer tutucuların sayısı, işlevin bağımsız değişkenleriyle eşleşmiyorsa
+     bir <exceptionname>ArgumentCountError</exceptionname> istisnası oluşur.
+    </simpara>
+   </sect2>
   </sect1>
 
 </chapter>
