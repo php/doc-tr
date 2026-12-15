@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EN-Revision: 565582ac3739b56c81ee0206aac9c994ca9fdb5e Maintainer: nilgun Status: ready -->
+<!-- EN-Revision: 775c16fd7824ec73154928c1b5d5a129293e8004 Maintainer: nilgun Status: ready -->
  <section xml:id="ini.core" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
   <title>Temel &php.ini; yönergelerinin tanımları</title>
   <para>
@@ -66,7 +66,7 @@
           disable_classes</link></entry>
         <entry>""</entry>
         <entry>sadece &php.ini;</entry>
-        <entry></entry>
+        <entry>PHP 8.5.0 sürümünde kaldırıldı.</entry>
        </row>
        <row>
         <entry><link linkend="ini.exit-on-timeout">
@@ -234,6 +234,13 @@
         Bu yönerge sadece &php.ini; içinde atanabilir. &httpd.conf;
         dosyasında tanımlanamaz.
        </simpara>
+       <warning>
+        <simpara>
+         Bu yönergenin etrafından dolaşılabilir; dolayısıyla paylaşımlı
+         barındırma ortamları için yeterli bir güvenlik önlemi olarak
+         görülmemelidir.
+        </simpara>
+       </warning>
       </listitem>
      </varlistentry>
 
@@ -256,7 +263,15 @@
         Bu yönerge sadece &php.ini; içinde atanabilir. &httpd.conf;
         dosyasında tanımlanamaz.
        </simpara>
-      </listitem>
+       <warning>
+        <simpara>
+         Bu yönergenin etrafından dolaşılabilir; dolayısıyla paylaşımlı
+         barındırma ortamları için yeterli bir güvenlik önlemi olarak
+         görülmemelidir.
+        </simpara>
+       </warning>
+       &warn.removed.feature-8-5-0;
+       </listitem>
      </varlistentry>
 
      <varlistentry xml:id="ini.zend.exception-string-param-max-len">
@@ -464,6 +479,18 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
         <entry><constant>INI_ALL</constant></entry>
         <entry></entry>
        </row>
+       <row>
+        <entry><link linkend="ini.max-memory-limit">max_memory_limit</link></entry>
+        <entry>"-1"</entry>
+        <entry><constant>INI_SYSTEM</constant></entry>
+        <entry>PHP 8.5.0 itibariyle kullanılabilir.</entry>
+       </row>
+       <row>
+        <entry><link linkend="ini.memory-hard-limit-percent">memory_hard_limit_percent</link></entry>
+        <entry>&null;</entry>
+        <entry><constant>INI_ALL</constant></entry>
+        <entry>PHP 8.5.12, 8.4.27, 8.3.36 ve 8.2.35 itibariyle kullanılabilir.</entry>
+       </row>
       </tbody>
      </tgroup>
     </table>
@@ -486,9 +513,137 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
         sınırlamak istemiyorsanız yönergeye <literal>-1</literal> değeri
         atayın.
        </para>
+       <simpara>
+        PHP 8.5.12, 8.4.27, 8.3.36 ve 8.2.35 itibariyle, bu esnek bir sınırdır:
+        Bu sınırı aşan bir tahsis işleminin, çoğu durumda ölümcül hata oluşmadan
+        önce tamamlanmasına izin verilir; bu nedenle bir sürecin bellek kullanımı
+        kısa süreliğine <parameter>memory_limit</parameter> değerini aşabilir.
+        <link linkend="ini.memory-hard-limit-percent">memory_hard_limit_percent</link>
+        tarafından denetlenen ayrı bir katı sınır bu aşımın ne kadar
+        olabileceğini belirler.
+       </simpara>
 
        &ini.shorthandbytes;
 
+      </listitem>
+     </varlistentry>
+     <varlistentry xml:id="ini.max-memory-limit">
+      <term>
+       <parameter>max_memory_limit</parameter>
+       <type>int</type>
+      </term>
+      <listitem>
+       <simpara>
+        PHP 8.5.0 itibariyle mevcuttur. Yalnızca başlangıçta yapılandırılabilen
+        bu ayar, <link linkend="ini.memory-limit">memory_limit</link> değerinin —
+        ister başlangıçta ister çalışma zamanında (örneğin
+        <function>ini_set</function> aracılığıyla)— alabileceği azami sınırı
+        belirler. <link linkend="ini.memory-limit">memory_limit</link> değerinin
+        <parameter>max_memory_limit</parameter> ile belirlenen sınırı aşacak
+        şekilde ayarlanması durumunda bir uyarı verilir ve söz konusu değer bu
+        üst sınırla kısıtlanır. Herhangi bir üst sınır getirmemek için
+        (varsayılan değer olan) <literal>-1</literal> atanmalıdır.
+       </simpara>
+
+       &ini.shorthandbytes;
+
+      </listitem>
+     </varlistentry>
+     <varlistentry xml:id="ini.memory-hard-limit-percent">
+      <term>
+       <parameter>memory_hard_limit_percent</parameter>
+       <type>int</type>
+      </term>
+      <listitem>
+       <simpara>
+        PHP 8.5.12, 8.4.27, 8.3.36 ve 8.2.35 itibariyle mevcuttur.
+        <link linkend="ini.memory-limit">memory_limit</link> değerinin yüzdesi
+        olarak ifade edilen katı bir bellek sınırı belirler. Örneğin,
+        <literal>memory_limit=128M</literal> ve
+        <literal>memory_hard_limit_percent=150</literal> değerleri
+        kullanıldığında, katı sınır <literal>192M</literal> olur.
+        <link linkend="ini.memory-limit">memory_limit</link> değerinin aksine,
+        bu katı sınır hiçbir şekilde aşılamaz.
+       </simpara>
+       <warning>
+        <simpara>
+         Bu yönerge, kimlik doğrulaması gerektirmeyen uzaktan kod yürütülmesine
+         olanak tanıyabilen (bunlardan biri bellek yetersizliği durumunun
+         işlenmesiyle tetiklenmektedir) iki kritik güvenlik açığını
+         (CVE-2026-109618, CVE-2026-109619) gideren 21 Ekim 2026 tarihli güvenlik
+         sürümleriyle birlikte getirilmiştir. Eğer bu yönerge tanınmıyorsa,
+         kullanılan PHP sürümü söz konusu güvenlik açıklarından etkileniyor
+         demektir ve derhal güncellenmesi gerekir. Ayrıntılı bilgi için bkz:
+         <link xlink:href="&url.php;archive/2026.php#2026-10-21-5">güvenlik
+          uyarısı</link>
+        </simpara>
+       </warning>
+       <simpara>
+        Bir tahsis işlemi <link linkend="ini.memory-limit">memory_limit</link>
+        değerini (esnek sınır) aştığında, bellek yine de tahsis edilir ve motor
+        güvenli bir noktaya ulaştığında alışılagelmiş ölümcül hata (fatal error)
+        tetiklenir. <function>register_shutdown_function</function> ile
+        kaydedilen kapatma işlevleri çalışmaya devam eder.
+       </simpara>
+       <simpara>
+        Bir tahsis işlemi katı sınırı aşacak olursa, süreç derhal sonlandırılır
+        ve <literal>137</literal> çıkış durumuyla biter. Standart hata akımına
+        doğrudan bir ileti yazılır; bu ileti kabaca şuna benzer:
+       </simpara>
+       <screen>
+<![CDATA[
+Hard memory limit of 201326592 bytes exhausted
+(201326592 baytlık kesin bellek sınırı aşıldı)
+]]>
+       </screen>
+       <simpara>
+        İleti, hata işleme düzeneğinden geçmez; dolayısıyla hata işleyicilerine
+        iletilmez veya <link linkend="ini.error-log">error_log</link> dosyasına
+        yazılmaz. Başka hiçbir PHP kodu çalıştırılmaz; kapatma işlevleri,
+        yıkıcılar ve çıktı tamponu işleyicileri tamamen atlanır.
+       </simpara>
+       <simpara>
+        Değer <literal>100</literal> ya da daha büyük veya <literal>-1</literal>
+        olmalıdır.
+       </simpara>
+       <simpara>
+        Ayarlanmadığında (varsayılan durum) veya <literal>-1</literal> olarak
+        belirlendiğinde; <link linkend="ini.memory-limit">memory_limit</link>
+        değeri <literal>1G</literal> veya daha az ise üst sınır
+        <link linkend="ini.memory-limit">memory_limit</link> değerinin iki katı;
+        aksi takdirde ise <link linkend="ini.memory-limit">memory_limit</link>
+        değerine <literal>1G</literal> eklenmiş hali olur. Örneğin, varsayılan
+        <literal>memory_limit=128M</literal> iken üst sınır
+        <literal>256M</literal> ve <literal>memory_limit=4G</literal> iken üst
+        sınır <literal>5G</literal> olur. Eğer
+        <link linkend="ini.memory-limit">memory_limit</link> değeri
+        <literal>-1</literal> olarak ayarlanmışsa, herhangi bir üst sınır da
+        bulunmaz.
+       </simpara>
+       <caution>
+        <simpara>
+         <literal>100</literal> değeri, katı sınırı
+         <link linkend="ini.memory-limit">memory_limit</link> değerine eşit hale
+         getirir; bu da bellek yetersizliği durumlarının çoğunda, hatanın ölümcül
+         bir hata  olarak değerlendirilmesi yerine sürecin derhal
+         sonlandırılmasına yol açar. Dolayısıyla, bellek yetersizliği durumunda
+         günlük kaydı tutma, kilitleri serbest bırakma veya bir yanıtı tamamlama
+         gibi kapatma aşamasına özgü işlemler hiçbir şekilde gerçekleştirilmez.
+        </simpara>
+       </caution>
+       <note>
+        <simpara>
+         Süreç herhangi bir çıktı üretmeden sonlandığı için, PHP-FPM gibi çoklu
+         istek ortamlarında, isteği karşılayan işçi (worker) süreç sonlandırılır
+         ve istemci PHP'den hiçbir yanıt alamaz; süreç yöneticisi ise bunun
+         yerine yeni bir işçi (worker) süreç başlatır. <literal>137</literal>
+         çıkış durumu, örneğin çekirdeğin bellek yetersizliği sonlandırıcısı
+         (OOM killer) veya çalışma zamanı taşıyıcısı (container runtime)
+         tarafından <literal>SIGKILL</literal> sinyaliyle öldürülen süreçler için
+         de görülen bir durumdur; bu nedenle, söz konusu durumları birbirinden
+         ayırt etmek için standart hata akımına (stderr) bakın.
+        </simpara>
+       </note>
       </listitem>
      </varlistentry>
     </variablelist>
@@ -501,6 +656,38 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
 
   <section xml:id="ini.sect.performance">
    <title>Başarım Arttırma</title>
+   <simpara>
+    PHP, yerel dosya sistemindeki bir yolu sembolik bağları izleyerek ve
+    <literal>.</literal> ve <literal>..</literal> bileşenlerini kaldırarak
+    mutlak bir yola çözümlediğinde, sonucu gerçek yol önbelleğinde saklar.
+    Önbellek, <link linkend="function.include">include</link> ve
+    <link linkend="function.require">require</link> tarafından, yerel dosyalar
+    üzerinde çalışan <function>fopen</function> gibi dosya sistemi işlevleri ve
+    <function>realpath</function> tarafından kullanılır.
+   </simpara>
+   <simpara>
+    Önbellek, PHP sürecine veya evresel olarak güvenli (thread-safe) bir
+    derlemede ilgili evreye aittir ve bir istek sona erdiğinde boşaltılmaz.
+    Bir girdi, <link linkend="ini.realpath-cache-ttl">realpath_cache_ttl</link>
+    saniyeden daha eski hale geldiğinde artık kullanılmaz. Yerel bir dosya
+    üzerinde başarılı bir <function>unlink</function> veya
+    <function>rmdir</function> işlemi gerçekleştirildiğinde, aynı dosya sistemi
+    içinde başarılı bir <function>rename</function> işlemi yapıldığında ya da
+    <function>clearstatcache</function> işlevi,
+    <parameter>gerçek_yol_belleğini_temizle</parameter> &true; ve
+    <parameter>dosyaismi</parameter> belirtilmeden çağrıldığında, önbelleğin
+    tamamı temizlenir.
+   </simpara>
+   <warning>
+    <simpara>
+     Mevcut PHP süreci dışında bir sembolik bağ değiştirildiğinde veya bir dosya
+     silindiğinde —örneğin, bir dağıtım sırasında sembolik bağın yeni bir sürüm
+     dizinine yönlendirilmesi gibi— bu değişiklik, önbellek girdilerinin süresi
+     dolana veya önbellek temizlenene kadar fark edilmez. O ana dek PHP, yolları
+     eski hedefe göre çözümlemeye devam eder ve <function>realpath</function>
+     işlevi, artık mevcut olmayan bir yol döndürebilir.
+    </simpara>
+   </warning>
    <para>
     <table>
      <title>Başarım Arttırma</title>
@@ -575,7 +762,8 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
        <para>
         Belli bir dosya veya dizin için realpath bilgisini önbellekte tutma
         süresi (saniye cinsinden). Dosyaların nadiren değiştiği sistemlerde
-        bu değer arttırılabilir.
+        bu değer arttırılabilir. <literal>0</literal> atanırsa girdiler asla
+        zaman aşımına uğramaz.
        </para>
       </listitem>
      </varlistentry>
@@ -637,7 +825,7 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
           register_argc_argv</link></entry>
         <entry>"1"</entry>
         <entry><constant>INI_PERDIR</constant></entry>
-        <entry></entry>
+        <entry>PHP 8.5.0 itibariyle kullanımı önerilmiyor.</entry>
        </row>
        <row>
         <entry><link linkend="ini.enable-post-data-reading">
@@ -835,9 +1023,20 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
        </simpara>
        <simpara>
         <link linkend="features.commandline">Komut satırı</link> bölümüne de
-        bakınız. Bu yönerge PHP 4.0.0'dan itibaren kullanılabilir hale geldi
-        ve daha önce değeri daima "on" idi.
+        bakınız.
        </simpara>
+       &warn.deprecated.feature-8-5-0;
+       <note>
+        <simpara>
+         CLI (komut satırı arayüzü) dışındaki SAPI'ler için sorgu dizgesinden
+         <code>$_SERVER['argc']</code> ve <code>$_SERVER['argv']</code>
+         değerlerini elde etme yöntemi kullanımdan kaldırılmıştır.
+         Bu bilgilere erişmek için <literal>register_argc_argv=0</literal>
+         yapılandırmasını uygulayın ve kullanımın güvenli olduğundan emin
+         olduktan sonra <varname>$_GET</varname> veya
+         <code>$_SERVER['QUERY_STRING']</code> yöntemine geçiş yapın.
+        </simpara>
+       </note>
       </listitem>
      </varlistentry>
 
@@ -850,10 +1049,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
        <simpara>
         Bu seçeneğin iptali <varname>$_POST</varname> ve
         <varname>$_FILES</varname> verilerinin toplanmamasına sebep olur.
-        Post verisini okumanın tek yolu <link
-        linkend="wrappers.php">php://input</link> akım sarmalayıcısı kullanmak
-        olacaktır. POST verisini işlerken bellek tasarrufu yapmak veya
-        isteklere vekalet etmek için kullanışlıdır.
+        İstek gövdesi <link linkend="wrappers.php">php://input</link> içinde
+        tüketilmeden kalır; elle okunabilir veya
+        <function>request_parse_body</function> işlevi aracılığıyla
+        ayrıştırılabilir. Bu, istekleri yönlendirmek (proxy) veya POST verilerini
+        bellek açısından verimli bir şekilde işlemek için yararlı olabilir.
        </simpara>
       </listitem>
      </varlistentry>
@@ -1373,6 +1573,16 @@ include_path = ".:${USER}/pear/php"
          dolayısıyla realpath önbelleği <emphasis>iptal olur</emphasis>.
         </para>
        </note>
+       <warning>
+        <simpara>
+         <option>open_basedir</option>, Unix alan soketlerine erişimi kısıtlamaz.
+         <function>stream_socket_client</function> ve
+         <function>fsockopen</function> gibi PHP soket işlevleri,
+         <option>open_basedir</option> ayarından bağımsız olarak bir Unix soket
+         yoluna (örneğin <filename>unix:///var/run/docker.sock</filename>)
+         bağlanabilir.
+        </simpara>
+       </warning>
        <caution>
         <para>
          <literal>open_basedir</literal> sadece ek bir güvenlik ağıdır,
@@ -1560,7 +1770,7 @@ include_path = ".:${USER}/pear/php"
       <listitem>
        <para>
         Etkinse, cgi'nin her isteğe mutlaka Status: 200 göndermesini sağlar.
-        </para>
+       </para>
       </listitem>
      </varlistentry>
 
@@ -1589,15 +1799,15 @@ include_path = ".:${USER}/pear/php"
      <varlistentry xml:id="ini.cgi.rfc2616-headers">
       <term>
        <parameter>cgi.rfc2616_headers</parameter>
-       <type>int</type>
+       <type>bool</type>
       </term>
       <listitem>
        <para>
         HTTP yanıt kodu gönderilirken hangi başlık türlerinin
-        kullanılacağını belirler. 0 atanırsa PHP, Apache ve diğer HTTP
+        kullanılacağını belirler. iptal edilirse PHP, Apache ve diğer HTTP
         sunucuları tarafından desteklenen bir
         <link xlink:href="&url.rfc;3875">RFC 3875</link> Status: başlığı
-        gönderir. 1 atanırsa PHP, <link xlink:href="&url.rfc;2616">RFC
+        gönderir. etkin kınırsa PHP, <link xlink:href="&url.rfc;2616">RFC
         2616</link> uyumlu başlıklar gönderir.
        </para>
        <para>
@@ -1609,7 +1819,7 @@ include_path = ".:${USER}/pear/php"
        </para>
       <para>
         Ne yapıldığı hakkında bir fikriniz yoksa
-        bu yönergeyi 0 değeriyle bırakın.
+        bu yönergeyi iptal edilmiş olarak bırakın.
        </para>
       </listitem>
      </varlistentry>
@@ -1617,7 +1827,7 @@ include_path = ".:${USER}/pear/php"
      <varlistentry xml:id="ini.fastcgi.impersonate">
       <term>
        <parameter>fastcgi.impersonate</parameter>
-       <type>string</type>
+       <type>bool</type>
       </term>
       <listitem>
        <para>
@@ -1625,8 +1835,8 @@ include_path = ".:${USER}/pear/php"
         istemcinin güvenlik dizgeciklerinin taklit edilmesi yeteneğini
         destekler. Bu, IIS'ye isteğin altında çalıştığı güvenlik bağlamını
         tanımlama izni verir. Apache'nin mod_fastcgi modülü bu özelliği
-        desteklemez (17-03-2002). IIS altında çalışılıyorsa yönergeye 1
-        atayın. Öntanımlı değer sıfırdır.
+        desteklemez (17-03-2002). IIS altında çalışılıyorsa yönergeye
+        etkileştirin. Öntanımlı olarak iptal edilmiştir.
        </para>
       </listitem>
      </varlistentry>
@@ -1638,7 +1848,7 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Turns on SAPI logging when using FastCGI kullanırken SAPI oturum açma
+        FastCGI kullanırken SAPI oturum açma
         etkin olur ve bu öntanımlı durumdur.
        </para>
       </listitem>
